@@ -38,25 +38,25 @@ SciCom also provides here documents
 
 And a little more complex example
 
-      R.eval <<EOF
+    R.eval <<EOF
 
-        # This dataset comes from Baseball-Reference.com.
-        baseball = read.csv("baseball.csv")
-        # str is bogus on Renjin
-        # str(data)
+      # This dataset comes from Baseball-Reference.com.
+      baseball = read.csv("baseball.csv")
+      # str is bogus on Renjin
+      # str(data)
 
-        # prints the index of maximum and minimum years for the dataset
-        print(which.max(baseball$Year))
-        print(which.min(baseball$Year))
+      # prints the index of maximum and minimum years for the dataset
+      print(which.max(baseball$Year))
+      print(which.min(baseball$Year))
 
-        # Lets look at the data available for Momeyball.
-        moneyball = subset(baseball, Year < 2002)
+      # Lets look at the data available for Momeyball.
+      moneyball = subset(baseball, Year < 2002)
 
-        # Let's see if we can predict the number of wins, by looking at
-        # runs allowed (RA) and runs scored (RS).  RD is the runs difference.
-        # We are making a linear model from predicting wins (W) based on RD
-        moneyball$RD = moneyball$RS - moneyball$RA
-        WinsReg = lm(W ~ RD, data=moneyball)
-        print(summary(WinsReg))
+      # Let's see if we can predict the number of wins, by looking at
+      # runs allowed (RA) and runs scored (RS).  RD is the runs difference.
+      # We are making a linear model from predicting wins (W) based on RD
+      moneyball$RD = moneyball$RS - moneyball$RA
+      WinsReg = lm(W ~ RD, data=moneyball)
+      print(summary(WinsReg))
     EOF
 
