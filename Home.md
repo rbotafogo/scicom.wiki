@@ -70,7 +70,6 @@ As stated before, SciCom allows an integration with R that is much tighter than 
     # This dataset comes from Baseball-Reference.com.
     baseball = R.read__csv("baseball.csv")
     # Lets look at the data available for Momeyball.
-    # (baseball.Year < R.d(2002)).pp
     moneyball = R.subset(baseball, baseball.Year < 2002)
 
     # Let's see if we can predict the number of wins, by looking at
