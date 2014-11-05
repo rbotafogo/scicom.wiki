@@ -78,3 +78,5 @@ As stated before, SciCom allows an integration with R that is much tighter than 
     moneyball.RD = moneyball.RS - moneyball.RA
     wins_reg = R.lm("W ~ RD", data: moneyball)
     R.summary(wins_reg).pp
+
+As can be seen, this code is just pure Ruby code.  All R functions can be accessed in the R. namespace.  An R programmer can easily migrate to SciCom by following some simple rules.  In general, any available function in R is available to SciCom in the R. namespace.  For instance, function 'lm' is called in SciCom as R.lm.  Functions is R that have a '.' in their names need special treatment.  For example, function 'read.csv' is accessed in SciCom by calling R.read__csv.  In the next pages we will describe in more detail SciCom classes and functionality. 
