@@ -18,6 +18,45 @@ SciCom provides a basic interface between Ruby and R very similar to Rinruby.
 
     require 'scicom'
 
-    R.eval("var = c(1, 2, 3, 4)")
-    R.eval("print(var)")
+    R.eval("vec = c(10, 20, 30, 40, 50)")
+    R.eval("print(vec)")
+
+    >> [1] 10 20 30 40 50
+
     R.eval("print(var[1])")
+
+    >> [1] 10
+
+SciCom also provides here documents
+
+    # Variables created in Ruby can be accessed in an eval clause:
+    val = "10L"
+    R.eval <<EOF
+      r.i3 = #{val}
+      print(r.i3)
+    EOF
+
+And a little more complex example
+
+      R.eval <<EOF
+
+        # This dataset comes from Baseball-Reference.com.
+        baseball = read.csv("baseball.csv")
+        # str is bogus on Renjin
+        # str(data)
+
+        # prints the index of maximum and minimum years for the dataset
+        print(which.max(baseball$Year))
+        print(which.min(baseball$Year))
+
+        # Lets look at the data available for Momeyball.
+        moneyball = subset(baseball, Year < 2002)
+
+        # Let's see if we can predict the number of wins, by looking at
+        # runs allowed (RA) and runs scored (RS).  RD is the runs difference.
+        # We are making a linear model from predicting wins (W) based on RD
+        moneyball$RD = moneyball$RS - moneyball$RA
+        WinsReg = lm(W ~ RD, data=moneyball)
+        print(summary(WinsReg))
+    EOF
+
