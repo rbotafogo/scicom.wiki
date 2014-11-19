@@ -95,20 +95,20 @@ baseball team based on the number of runs allowed (RA) and runs scored (RS).  Th
       print(summary(WinsReg))
     EOF
 
-> Call:
-> lm(data = moneyball, formula = W ~ RD)
+    > Call:
+    > lm(data = moneyball, formula = W ~ RD)
 
-> Residuals:
->     Min      1Q  Median      3Q     Max
->  -14,266  -2,651   0,123   2,936  11,657
+    > Residuals:
+    >     Min      1Q  Median      3Q     Max
+    >  -14,266  -2,651   0,123   2,936  11,657
 
->  Coefficients:
->             Estimate   Std. Error t value    Pr(>|t|)             
->  (Intercept) 80,881     0,131      616,675    <0         ***       
->           RD 0,106      0,001       81,554    <0         ***       
->  ---
->  Signif. codes:  0 '***' 0,001 '**' 0,01 '*' 0,05 '.' 0,1 ' ' 1 
+    >  Coefficients:
+    >             Estimate   Std. Error t value    Pr(>|t|)             
+    >  (Intercept) 80,881     0,131      616,675    <0         ***       
+    >           RD 0,106      0,001       81,554    <0         ***       
+    >  ---
+    >  Signif. codes:  0 '***' 0,001 '**' 0,01 '*' 0,05 '.' 0,1 ' ' 1 
 
-Residual standard error: 3,939 on 900 degrees of freedom
-Multiple R-squared: 0,8808,	Adjusted R-squared: 0,8807 
-F-statistic: 6.650,9926 on 1 and 900 DF,  p-value: < 0 
+    > Residual standard error: 3,939 on 900 degrees of freedom
+    > Multiple R-squared: 0,8808,	Adjusted R-squared: 0,8807 
+    > F-statistic: 6.650,9926 on 1 and 900 DF,  p-value: < 0 
