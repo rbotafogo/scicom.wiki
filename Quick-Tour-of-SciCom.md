@@ -127,9 +127,10 @@ Now the same code using SciCom
     sdi = (1 / x_cov.diag.sqrt).diag.round(2)
     sdi.fassign(:rownames, x_cov.rownames)
     sdi.fassign(:colnames, x_cov.colnames)
-    x_cor = ((sdi._ :*, x_cov)._ :*, sdi).round(2)
-    x_cor.fassign(:rownames, x_cov.rownames)
-    x_cor.fassign(:colnames, x_cov.colnames)
+    x_cor = ((sdi._ :*, x_cov)._ :*, sdi)
+      .round(2)
+      .fassign(:rownames, x_cov.rownames)
+      .fassign(:colnames, x_cov.colnames)
 
 As another example, here is a SciCom script to print the number of days for every month is 2005:
 
