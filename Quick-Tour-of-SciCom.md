@@ -1,4 +1,4 @@
-# SciCom with Standard R Interface
+## SciCom with Standard R Interface
 
 SciCom allows R programmers to use R commands inside a Ruby script in a way similar to RinRuby by calling method eval and passing to it an R script:
 
@@ -59,7 +59,7 @@ The output of the program above is:
     Multiple R-squared: 0,8808,	Adjusted R-squared: 0,8807 
     F-statistic: 6.650,9926 on 1 and 900 DF,  p-value: < 0
 
-# The SciCom “language”
+## The SciCom “language”
 
 SciCom also allows for implementing R scripts in a “language” that is just like Ruby, so that the developer does not need to know that she is actually writing an R script.  All R methods are accessible through an R namespace.  
 The next script is the same baseball model done in R above using SciCom ‘language’:
@@ -129,3 +129,72 @@ Now the same code using SciCom
     x_cor.fassign(:rownames, x_cov.rownames)
     x_cor.fassign(:colnames, x_cov.colnames)
 
+As another example, here is a SciCom script to print the number of days for every month is 2005:
+
+    require ‘scicom’
+    everyday = R.seq(from: R.as__Date('2005-1-1'), to: R.as__Date('2005-12-31'), by: 'day')
+    cmonth = everyday.format('%b')
+    cmonth
+      .factor(levels: cmonth.unique, ordered: TRUE)
+      .table
+      .pp
+
+As can be seen from these examples, R methods can be accessed through the R namespace in SciCom, so, R method ‘seq’ is called in SciCom as ‘R.seq’.  R methods that are applied on objects can be called in two ways, either using the R namespace as in ‘R.factor’ or directly on the object, as in this case we did ‘cmonth.factor’.
+This last example shows how SciCom allows method chaining, which is not possible in an R script.
+
+## SciCom and MDArray
+
+MDArray is a multi dimensional array implemented for JRuby inspired by NumPy (www.numpy.org) and Masahiro Tanaka´s Narray (narray.rubyforge.org).  MDArray stands on the shoulders of Java-NetCDF and Parallel Colt.  At this point MDArray has libraries for linear algebra, mathematical, trigonometric and descriptive statistics methods.
+NetCDF-Java Library is a Java interface to NetCDF files, as well as to many other types of scientific data formats.  It is developed and distributed by Unidata (http://www.unidata.ucar.edu). 
+Parallel Colt (https://sites.google.com/site/piotrwendykier/software/parallelcolt) is a multithreaded version of Colt (http://acs.lbl.gov/software/colt/).  Colt provides a set of Open Source Libraries for High Performance Scientific and Technical Computing in Java. Scientific and technical computing is characterized by demanding problem sizes and a need for high performance at reasonably small memory footprint.
+
+### Converting MDArray to R Array (same backing store)
+
+An MDArray can be converted to an R array by calling method ‘R.md’.
+
+First, let´s create an MDArray of shape [4, 3]:
+
+    arr1 = MDArray.typed_arange("double", 12)
+    arr1.reshape!([4, 3])
+    arr1.print
+
+This is arr1 as printed from MDArray:
+
+    [[0.00 1.00 2.00]
+     [3.00 4.00 5.00]
+     [6.00 7.00 8.00]
+     [9.00 10.00 11.00]]
+
+Now, converting this array to an R array and printing it:
+
+    r_matrix = R.md(arr1)
+    r_matrix.pp
+
+The result is:
+
+         [,1] [,2] [,3]
+    [1,]    0    1    2
+    [2,]    3    4    5
+    [3,]    6    7    8
+    [4,]    9   10   11
+
+One very important aspect of this conversion is that both the MDArray and the R array use the same backing store, and thus, this conversion does not do any copying and has very low cost.  However, WITH GREAT POWER COMES GREAT RESPONSABILITIES: since MDArray and the R array have the same backing store, a change in MDArray will also change the value of the R array.  Renjin assumes that the vector will never change and delays calculation of the vector to the latest possible time.  If values change, the result can be unexpected, so, any changes to an MDArray should be done with care.
+
+### Array indexing
+
+MDArrays are indexed starting at 0, while R arrays are indexed starting at 1.  In order to facilitate the use of converted MDArrays we introduced method ‘ri’ (r-indexing) that converts an MDArray index into an R matrix index.
+Comparing the content of the MDArray and R array defined above can be done with:
+
+    compare = MDArray.byte(arr1.shape)
+    arr1.get_index.each do |ct|
+        compare[*ct] = (arr1[*ct] == (r_matrix.ri(*ct).gz))? 1 : 0
+    end
+    comp = R.md(compare)
+    p comp.all.gt
+
+
+*	We first create a byte MDArray.  Byte arrays are converted to logical vectors in R;
+*	arr1.get_index retrieves all indexes from arr1 in order;
+*	we then compare arr1[*ct] (the array given its index) with r_matrix.ri(*ct) (.ri converts the given index to an R index)
+*	In R, indexing a vector returns a new vector.  If we want to get a scalar and not a vector, SciCon provides method .gz.  
+*	Finally, comp is converted to an logical vector in R and we call method all on this vector.  Method all returns true if all elements of the vector are true.  In this case, all elements are true and comp.all.gt print true.
