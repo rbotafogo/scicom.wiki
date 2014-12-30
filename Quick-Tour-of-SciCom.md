@@ -1,3 +1,5 @@
+
+***
 ## SciCom with Standard R Interface
 
 SciCom allows R programmers to use R commands inside a Ruby script in a way similar to RinRuby by calling method eval and passing to it an R script:
@@ -195,6 +197,6 @@ Comparing the content of the MDArray and R array defined above can be done with:
 
 *	We first create a byte MDArray.  Byte arrays are converted to logical vectors in R;
 *	arr1.get_index retrieves all indexes from arr1 in order;
-*	we then compare arr1[*ct] (the array given its index) with r_matrix.ri(*ct) (.ri converts the given index to an R index)
+*	we then compare arr1\[*ct\] (the array given its index) with r_matrix.ri(*ct) (.ri converts the given index to an R index)
 *	In R, indexing a vector returns a new vector.  If we want to get a scalar and not a vector, SciCon provides method .gz.  
 *	Finally, comp is converted to an logical vector in R and we call method all on this vector.  Method all returns true if all elements of the vector are true.  In this case, all elements are true and comp.all.gt print true.
