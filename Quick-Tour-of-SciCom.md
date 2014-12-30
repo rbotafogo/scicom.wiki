@@ -257,5 +257,13 @@ Let´s say that we want the have statistics about the opening price of Google st
 
 The ‘section’ method gets a section of the original array.  It takes two or three arguments.  The first two arguments are arrays and the third in ‘true’ (when used).  The first array is an array of indexes and the second is an array of sizes.  So, looking at the first dimension, we start at index 0 and get 22 elements (all elements in that dimension), in this example, all dates on Jul. 2014.  The second dimension gets stock 0 and size 1, i.e., only 1 stock is selected. In this example Google is indexed by 0.  Finally, the third dimension is from index 0 (“open”) and of size 1, i.e., only the open attribute is selected.  Printing sec gives:
 
-    [578.32 583.35 583.35 583.76 577.66 571.58 565.91 571.91 582.60 585.74 588.00 579.53 593.00 591.75 590.72           593.23 596.45 590.40 588.07 588.75 586.55 580.60]
+    [578.32 583.35 583.35 583.76 577.66 571.58 565.91 571.91 582.60 585.74 588.00 579.53 593.00 591.75 590.72  593.23 596.45 590.40 588.07 588.75 586.55 580.60]
 
+Now, let´s convert this to R and call the summary function, by:
+
+    R.md(sec).summary.pp
+
+The result is:
+
+    Min.    1st Qu. Median  Mean    3rd Qu. Max.   
+    565,9   579,8   584,8   584,1     590   596,5  
