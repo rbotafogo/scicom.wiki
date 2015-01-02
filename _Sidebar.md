@@ -1,5 +1,7 @@
 # Table of content
 
+[Home](https://github.com/rbotafogo/scicom/wiki)
+
 [Quick tour of SciCom](https://github.com/rbotafogo/scicom/wiki/Quick-Tour-of-SciCom)
 
 [Basic R Interface](https://github.com/rbotafogo/scicom/wiki/Basic-R-interface)
