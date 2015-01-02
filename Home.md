@@ -1,13 +1,8 @@
 # Welcome to the scicom wiki!
 
-<<<<<<< HEAD
 SciCom (Scientific Computing) for Ruby brings the power of R to the
 Ruby community.  SciCom is based on Renjin, a JVM-based interpreter
 for the R language for statistical computing.
-=======
-SciCom (Scientific Computing) for Ruby brings the power of R to the Ruby community.  SciCom is based 
-on Renjin, a JVM-based interpreter for the R language for statistical computing. 
->>>>>>> 125ad02342d62d4be3334513ae073f84cf3c7960
 
 ## R on the JVM
 
