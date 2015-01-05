@@ -1,98 +1,140 @@
-In R, every number is a vector.  R Vector's are converted to Ruby Renjin::Vector  (a new class defined by SciCom).  
-An int can be created by calling 'eval'
+In R, every number is a one dimensional vector with a single element.  In order to work with SciCom, users
+need to convert Ruby numbers to R vectors.  For this, SciCom provides methods _eval_, _i_ and _d_. Method
+.eval return an object of type SEXP, the root of all types in SciCom.  Method _i_ converts an integer to
+an int vector and method _d_ converts a double to a double vector.
 
-    i1 = R.eval("10L")
+Users can create variables both in the Ruby namespace as in the R namespace.  In SciCom, we will be
+mostly interested in working in the Ruby namespace, and in future sections we will stop using method
+_eval_.
 
-or it can be created by calling the 'i' method.
+Creating a variable in R namespace can be done inside an _eval_
+clause.  In the following code we create variable r.i in R namespace.  This variable is not
+directly availabe in Ruby namespace
+
+    R.eval("i1 = 10L")
+	R.eval("print(i1)")  # will print the R int vector
+	p i1                 # results in an error in the Ruby script
+
+Will output:
+
+    [1] 10
+    NameError: undefined local variable or method `i1' for main:Object
+    (root) at T:\Rodrigo\Desenv\SciCom\examples\tmp.rb:7
+
+In order to access the i vector, we need to access it through the R namespace. Method _pp_ prints
+an R vector and is equivalent to R.eval("print(vector)")
+
+    > R.i1.pp
+	
+	[1] 10
+
+Instead of using method _eval_ method _i_ creates an int vector and returns it as a Ruby object:
 
     i2 = R.i(10)
 
-Method '.r' can be used in a Ruby vector to make it available in the R namespace
+In this case, variable _i2_ is available in the Ruby namespace and not in the R namespace. 
+Method _r_ can be used in a Renjin::Vector to make it available in the R namespace
 
-    R.eval("print(#{i2.r})")
+    > R.eval("print(#{i2.r})")
 
-both i1 and i2 are vectors.  To print a vector we use method .pp
+    [1] 10
 
-    i1.pp
-    i2.pp
+	> i2.pp
 
-      # Integer nuberic Vectors are created with method .i
-      # the returned value is a Renjin::Vector
-      my_int = R.i(10)
-      assert_equal(10, my_int.gz)
-      # method typeof returns the type of this vector
-      assert_equal("integer", my_int.typeof.gz)
+	[1] 10
 
-    end
+In order to convert a Renjin vector of size one to a scalar, SciCom provides method .gz:
 
-    #--------------------------------------------------------------------------------------
-    #
-    #--------------------------------------------------------------------------------------
+    # Integer nuberic Vectors are created with method .i
+    # the returned value is a Renjin::Vector
+    my_int = R.i(10)
 
-    should "create double variable" do
+	# prints my_int vector
+	my_int.pp
+	
+    # To retrieve the first element of the vector (Ruby value) use method .gz
+	p my_int.gz
+	
+    # method typeof returns the type of this vector
+	p my_int.typeof.gz
 
-      R.eval("i1 = 10.2387")
-      # the returned value is a Renjin::Vector
-      i1 = R.i1
-      assert_equal(10.2387, i1.gz)
+Will output:
 
-      # assign to an R variable the Vector returned previously.  The original variable
-      # is still valid
-      R.assign("i2", i1)
-      assert_equal(10.2387, R.i2.gz)
-      assert_equal(10.2387, R.i1.gz)
+	[1] 10
+    10
+    "integer"
 
-      # type of i2 is a double
-      assert_equal("double", R.eval("typeof(i2)").gz)
-      # same call can be done easier.  Remember, i2 is defined only in the R namespace.
-      assert_equal("double", R.typeof(R.i2).gz)
+Creating a double vector can be done either by calling eval or by using method .d
 
-      # create a double without calling eval.  Method .d creates a double vector with
-      # one element. Variable i2 is now defined in the Ruby namespace
-      i2 = R.d(345.7789)
-      assert_equal("double", i2.typeof.gz)
-      assert_equal(345.7789, i2.gz)
+	# create a double vector of size one
+	> d1 = R.d("10.2387")
+	> d1.pp
 
-      # Creating a double vector is done with R.d.  From now on we will use preferably
-      # Ruby integration and not use 'eval'.  'eval' will be used sometimes just to show
-      # that it works and that a user that prefers to use SciCom with a standard R 
-      # loook and feel can still do it.
-      dbl = R.d(10.25)
-      # Prints the vector (R notation)
-            
-    end
+	[1] 10.2387
 
-    #--------------------------------------------------------------------------------------
-    #
-    #--------------------------------------------------------------------------------------
+	> p d1.gz
 
-    should "acess variable content with .gz and .gt" do
+	10.2387
+	
+	> p d1.typeof.gz
 
-      # In order to access the value of a variable for it to be used in Ruby, method .gz is 
-      # used.  Later will see method get and why the name for the method as .gz.
-      dbl = R.d(10.25)
-      assert_equal(10.25, dbl.gz)
+	"double"
 
-      # When looking at a logical vector, method .gt gets the truth value of the vector
-      var = R.c(TRUE)
-      assert_equal(true, var.gt)
+Method _assign_ will can also be used to convert a Ruby variable into a variable in the
+R namespace:
 
-    end
+    > # Assign to variable d2 an Ruby double variable
+	> R.assign("d2", 11.57)
+	> R.eval("print(d2)")
 
-    #--------------------------------------------------------------------------------------
-    #
-    #--------------------------------------------------------------------------------------
+	[1] 11.57
 
-    should "create complex variable" do
+	> # variable d2 is defined in the R namespace:
+	> R.d2.pp
 
-      # complex vector: created by calling R.complex. Real and imaginary parts are obtained
-      # by calling R.Re and R.Im functions on the variable.
+	[1] 11.57
 
-      comp_var = R.complex(real: 2, imaginary: 1)
-      assert_equal(2, R.Re(comp_var).gz)
-      assert_equal(1, R.Im(comp_var).gz)
+	> # create variable d2 in the Ruby namespace and print it
+	> d2 = R.d2
+	> d2.pp
 
-      p "complex"
+	[1] 11.57
+
+R also allows vectors of type _Logical_. In order to create a logical vector, method _c_ can be
+used.  Method _c_ is a general method in R to concatenate elements into a vector.
+
+	> # concatenate a single TRUE value into a vector, crating a logical vector
+    > log = R.c(TRUE)
+	> log.pp
+
+	[1] TRUE
+
+Returning the truth value of a vector in Ruby is done by use of method _gt_.
+
+	> p log.gt
+
+	true
+	
+Complex variables can be created by calling method _complex_.  The real and imaginary parts of
+a complex vector can be obtained by use of methods _Re_ and _Im_:
+
+
+    > # complex vector: created by calling R.complex. Real and imaginary parts are obtained
+    > # by calling R.Re and R.Im functions on the variable.
+    > comp_var = R.complex(real: 2, imaginary: 1)
+	> comp_var.pp
+
+	[2.0+1.0i]
+	
+    > p R.Re(comp_var).gz
+
+	2.00
+	
+    > p R.Im(comp_var).gz)
+
+	1.00
+
+Complex
 
       comp = R.as__complex(-1)
       assert_equal(-1, R.Re(comp).gz)
