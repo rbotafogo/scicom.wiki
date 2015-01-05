@@ -1,3 +1,5 @@
+## Vectors
+
 In R, every number is a one dimensional vector with a single element.  In order to work with SciCom, users
 need to convert Ruby numbers to R vectors.  For this, SciCom provides methods _eval_, _i_ and _d_. Method
 .eval return an object of type SEXP, the root of all types in SciCom.  Method _i_ converts an integer to
@@ -8,7 +10,11 @@ mostly interested in working in the Ruby namespace, and in future sections we wi
 _eval_.
 
 Creating a variable in R namespace can be done inside an _eval_
-clause.  In the following code we create variable r.i in R namespace.  This variable is not
+clause.
+
+### Integer vectors
+
+In the following code we create variable r.i in R namespace.  This variable is not
 directly availabe in Ruby namespace
 
     R.eval("i1 = 10L")
@@ -21,7 +27,7 @@ Will output:
     NameError: undefined local variable or method `i1' for main:Object
     (root) at T:\Rodrigo\Desenv\SciCom\examples\tmp.rb:7
 
-In order to access the i vector, we need to access it through the R namespace. Method _pp_ prints
+In order to access the _i_ vector, we need to access it through the R namespace. Method _pp_ prints
 an R vector and is equivalent to R.eval("print(vector)")
 
     > R.i1.pp
@@ -63,6 +69,8 @@ Will output:
 	[1] 10
     10
     "integer"
+
+### Double Vectors
 
 Creating a double vector can be done either by calling eval or by using method .d
 
@@ -114,7 +122,9 @@ Returning the truth value of a vector in Ruby is done by use of method _gt_.
 	> p log.gt
 
 	true
-	
+
+### Complex Vectors
+
 Complex variables can be created by calling method _complex_.  The real and imaginary parts of
 a complex vector can be obtained by use of methods _Re_ and _Im_:
 
@@ -134,46 +144,137 @@ a complex vector can be obtained by use of methods _Re_ and _Im_:
 
 	1.00
 
-Complex
+## R Functions
 
-      comp = R.as__complex(-1)
-      assert_equal(-1, R.Re(comp).gz)
-      assert_equal(0, R.Im(comp).gz)
-      assert_equal(true, R.is__complex(comp).gt)
+SciCom allows programmers to access any R function in the R namespace.  For instance, as shown
+above, function _c_ in R can be access in SciCom by a call to R.c.  As another example,
+method _seq_ in R is accessed in SciCom by a call to R.seq.
 
-      # The (x, y) representation of numbers is easier to understand at first, but a 
-      # polar coordinates representation is often more practical. You can get the 
-      # relevant components of this representation by finding the modulus and complex 
-      # argument of a complex number. In R, you would use Mod and Arg:
+Parameters can be passed to R functions normaly.  For example, the code bellow creates a vector
+with with doubles:
 
-      z = R.complex(real: 0, imaginary: 1)
- 
-      R.Mod(z).pp
-      # [1] 1
+	> vec = R.c(2.4, 5.55, 10, 18.27, 34.45)
+	> vec.pp
+
+	[1]   2,4  5,55    10 18,27 34,45
+
+Ruby variable can also be passed as arguments to R methods:
+
+	> vec2 = R.c(vec, 3.5)
+	> vec2.pp
+
+	[1]   2,4  5,55    10 18,27 34,45   3,5
+
+	> dbl = 3.5
+	> vec3 = R.c(vec2, dbl)
+	> vec3.pp
+
+	[1]   2,4  5,55    10 18,27 34,45   3,5  5,75
+
+More complex Ruby classes, such ar Ruby hashes, of course, cannot be passed as argument to R
+methods.  SciCom, in principle, should support every Ruby method that is available in
+Renjin.  Note that Renjin is still under development and not all methods and libraries are
+available.
+
+Some methods and variables in R have a '.' in their names.  This is standard R notation;
+however, '.' in Ruby is interpreted as a method call and thus cannot be part of a
+variable name or function.  In order to access names in R that have a '.' on them
+in SciCom, the '.' is substituted by '__':
+
+	> # variable defined in R with a '.' in the name
+	> R.eval("r.d = 10.35")
+	> # access the variable 'r.d' in Ruby by using '__' notation
+	> R.r__d.pp
+
+	[1] 10,35
+
+Accessing method _as.complex_ in R is also done by using '__' notation:
+
+	# acess R method 'as.complex' using 'as__complex' notation
+	> comp = R.as__complex(-1)
+	> p R.Re(comp).gz
+
+	-1.0
+	
+	> p R.Im(comp).gz
+
+	0.0
+
+	> # now method 'is.complex'
+	> p R.is__complex(comp).gt
+
+	true
+
+### Method Chaining
+
+SciCom allows methods to be chained.  The code above can be written as:
+
+	# prints the real part of a complex number by using method chaining
+	> R.as__complex(-1)
+		.Re
+		.pp
+
+	[1] -1
+
+We will see more examples of method chaining later in this documentation.
+In principle, we will try to use method chaining whenever possible, but
+in some situations normal use of R methods through the 'R.' notation will
+be used to remind the reader that this notation is also possible.
+
+### Named Parameters
+
+R allows the use of named parameters in function calls.  SciCom also allows
+for named parameters.  Named parameters in SciCom require the use of
+Ruby hashes in the normal Ruby way.
+
+    > # R code to create a complex number
+	> R.eval("comp = complex(real = 0, imaginary = 1)")
+	> R.eval("print(comp)")
+
+	[0.0+1.0i]
+
+	> # Same code as above in SciCom notation, with chaining
+	> R.complex(real: 0, imaginary: 1)
+	>   .pp
+
+	[0.0+1.0i]
+	
+
+### More on complex vectors (copied from the internet from John Myles White)
+<http://www.johnmyleswhite.com/notebook/2009/12/18/using-complex-numbers-in-r/>
+
+The (x, y) representation of complex numbers is easier to understand at first, but a 
+polar coordinates representation is often more practical. You can get the 
+relevant components of this representation by finding the modulus and complex 
+argument of a complex number. In R, you would use Mod and Arg:
+
+	> z = R.complex(real: 0, imaginary: 1)
+	> z.Mod.pp
+
+	[1] 1
       
-      R.Arg(z).pp
-      # [1] 1.570796
-      
-      # Finally, you’ll want to be able to take the complex conjugate of a complex 
-      # number; to do that in R, you can use Conj:
-      R.Conj(z).pp
-      # [1] 0-1i
+	> z.Arg.pp
+
+	[1] 1.570796
+
+Finally, you’ll want to be able to take the complex conjugate of a complex 
+number; to do that in R, you can use Conj:
+
+	> z.Conj.pp
+
+	[1] 0-1i
  
-      # Obtain components of a complex number in polar coordinates
-      comp = R.complex(imaginary: 1, real: 0)
-      mod = R.Mod(comp)
-      arg = R.Arg(comp)
-      assert_equal(true, ((R.pi/R.d(2)).gz == arg.gz))
-      assert_equal(false, ((R.pi/R.d(2)).gz == mod.gz))
+Obtain components of a complex number in polar coordinates
 
-      # To get the complex square root, you need to cast your negative number as a 
-      # complex number using as__complex before applying sqrt:
-      R.as__complex(-1).pp
-      # Renjin not implemented yet
-      # R.sqrt(R.as__complex(-1)).pp
-      R.sqrt(-1).pp
+	> comp = R.complex(imaginary: 1, real: 0)
+	> comp.Mod.pp
 
-    end
+	> comp.Arg.pp
+	
+    > assert_equal(true, ((R.pi/R.d(2)).gz == arg.gz))
+	> assert_equal(false, ((R.pi/R.d(2)).gz == mod.gz))
+
+
 
     #--------------------------------------------------------------------------------------
     #
