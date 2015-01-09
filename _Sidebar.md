@@ -6,3 +6,4 @@
 [Basic Properties](https://github.com/rbotafogo/scicom/wiki/properties)<p>
 [Creating Vectors](https://github.com/rbotafogo/scicom/wiki/Creating-SciCom-Vectors)<p>
 [MDArray](https://github.com/rbotafogo/scicom/wiki/mdarray)<p>
+[Dispatching SciCom](https://github.com/rbotafogo/scicom/wiki/how_it_works)<p>

@@ -144,102 +144,7 @@ a complex vector can be obtained by use of methods _Re_ and _Im_:
 
 	1.00
 
-## R Functions
-
-SciCom allows programmers to access any R function in the R namespace.  For instance, as shown
-above, function _c_ in R can be access in SciCom by a call to R.c.  As another example,
-method _seq_ in R is accessed in SciCom by a call to R.seq.
-
-Parameters can be passed to R functions normaly.  For example, the code bellow creates a vector
-with with doubles:
-
-	> vec = R.c(2.4, 5.55, 10, 18.27, 34.45)
-	> vec.pp
-
-	[1]   2,4  5,55    10 18,27 34,45
-
-Ruby variable can also be passed as arguments to R methods:
-
-	> vec2 = R.c(vec, 3.5)
-	> vec2.pp
-
-	[1]   2,4  5,55    10 18,27 34,45   3,5
-
-	> dbl = 3.5
-	> vec3 = R.c(vec2, dbl)
-	> vec3.pp
-
-	[1]   2,4  5,55    10 18,27 34,45   3,5  5,75
-
-More complex Ruby classes, such ar Ruby hashes, of course, cannot be passed as argument to R
-methods.  SciCom, in principle, should support every Ruby method that is available in
-Renjin.  Note that Renjin is still under development and not all methods and libraries are
-available.
-
-Some methods and variables in R have a '.' in their names.  This is standard R notation;
-however, '.' in Ruby is interpreted as a method call and thus cannot be part of a
-variable name or function.  In order to access names in R that have a '.' on them
-in SciCom, the '.' is substituted by '__':
-
-	> # variable defined in R with a '.' in the name
-	> R.eval("r.d = 10.35")
-	> # access the variable 'r.d' in Ruby by using '__' notation
-	> R.r__d.pp
-
-	[1] 10,35
-
-Accessing method _as.complex_ in R is also done by using '__' notation:
-
-	# acess R method 'as.complex' using 'as__complex' notation
-	> comp = R.as__complex(-1)
-	> p R.Re(comp).gz
-
-	-1.0
 	
-	> p R.Im(comp).gz
-
-	0.0
-
-	> # now method 'is.complex'
-	> p R.is__complex(comp).gt
-
-	true
-
-### Method Chaining
-
-SciCom allows methods to be chained.  The code above can be written as:
-
-	# prints the real part of a complex number by using method chaining
-	> R.as__complex(-1)
-		.Re
-		.pp
-
-	[1] -1
-
-We will see more examples of method chaining later in this documentation.
-In principle, we will try to use method chaining whenever possible, but
-in some situations normal use of R methods through the 'R.' notation will
-be used to remind the reader that this notation is also possible.
-
-### Named Parameters
-
-R allows the use of named parameters in function calls.  SciCom also allows
-for named parameters.  Named parameters in SciCom require the use of
-Ruby hashes in the normal Ruby way.
-
-    > # R code to create a complex number
-	> R.eval("comp = complex(real = 0, imaginary = 1)")
-	> R.eval("print(comp)")
-
-	[0.0+1.0i]
-
-	> # Same code as above in SciCom notation, with chaining
-	> R.complex(real: 0, imaginary: 1)
-	>   .pp
-
-	[0.0+1.0i]
-	
-
 ### More on complex vectors (copied from the internet from John Myles White)
 <http://www.johnmyleswhite.com/notebook/2009/12/18/using-complex-numbers-in-r/>
 
@@ -268,79 +173,120 @@ Obtain components of a complex number in polar coordinates
 
 	> comp = R.complex(imaginary: 1, real: 0)
 	> comp.Mod.pp
-
 	> comp.Arg.pp
 	
-    > assert_equal(true, ((R.pi/R.d(2)).gz == arg.gz))
-	> assert_equal(false, ((R.pi/R.d(2)).gz == mod.gz))
+
+### String Vectors
+
+String vectors can be created by using method _c_.  We will see more on _c_ on the following section,
+but here is the use of _c_ to create a simple string vector:
+
+	> str = R.c("hello there")
+	> str.pp
+
+	[1] "hello there"
+
+String vectors can also be created by assigning a string to an R variable, but in this case
+the variable will be defined in the R namespace and needs to be made available to the Ruby
+namespace if desired:
+
+	> R.str1 = "hello there;"
+	> str = R.str1
+	> str.pp
+
+	[1] "hello there;"
 
 
+## Vectors with more than one element
 
-    #--------------------------------------------------------------------------------------
-    #
-    #--------------------------------------------------------------------------------------
+Up to this point, only vectors with one element were created.  _R_ provides some methods to create
+vectors with more than one element.  Metods _c_, _seq_ and _rep_ are three basic functions to create
+vectors with more than one element.
 
-    should "create string variable" do
+Method _c_ concatenates all its argumets into a flat vector:
 
-      R.str1 = "hello there;"
 
-      # method get, gets the current element
-      assert_equal("hello there;", R.str1.gz)
+    # To create vectors in R, one uses the 'c' function.  Use R.c to created vectors
+    # in SciCom
 
-      R.str2 = "This is another string"
-      assert_equal("This is another string", R.str2.gz)
+	> vec = R.c(1, 2, 3, 4, 5)
+	> vec.pp
 
-    end
+	[1] 1 2 3 4 5
 
-    #--------------------------------------------------------------------------------------
-    #
-    #--------------------------------------------------------------------------------------
+In R and SciCom, differently than in Ruby, vector indexing starts at 1 and not 0. Another important
+point is that the result of indexing a vector is still a vector:
 
-    should "create vectors with more than one element (R.c)" do
+	> vec[2].pp
 
-      # To create vectors in R, one uses the 'c' function.  Use R.c to created vectors
-      # in SciCom
+	[1] 2
 
-      vec = R.c(1, 2, 3, 4, 5)
-      assert_equal(true, (R.d(1).eq vec[1]).gt)
-      assert_equal(true, (R.d(2).eq vec[2]).gt)
+In order to obtain a scalar value instead of a vector, in SciCom, as we have already seen, we
+use method _gz_.  This method is not an R method and is exclusive to SciCom:
 
-      # In R, indexing a vector with zero returns Vector numeric(0)
-      oops = vec[0]
-      oops.pp
+	> p vec[3].gz
 
-      # Calling get on numeric(0) raises an exception
-      assert_raise ( RuntimeError ) { oops.get }
+	3.0
 
-      # Accessing a value outside of the defined vector bound returns a vector with 
-      # one element, the NA (Not Available)
-      na = vec[10]
-      assert_equal(NA, na)
+Indexing a SciCom vector with index 0 returns _numeric(0)_.  While indexing with a number greater than
+the size of the vector returns NA (not a number):
 
-      # Converting to Ruby will return NaN (Not a Number)
-      assert_equal(NaN, na.gz)
+    # In R, indexing a vector with zero returns Vector numeric(0)
+	> oops1 = vec[0]
+	> oops1.pp
 
-      # Method get can be used with an index, to get a given element of a vector
-      assert_equal(1, vec.get(0))
-      assert_equal(4, vec.get(3))
+	numeric(0)
 
-      # method R.c also works with strings
-      str = R.c("this is the first string", "this is the second string")
-      str.pp
+	> oops2 = vec[10]
+	> oops2.pp
 
-    end
+	[1] NA
 
-    #--------------------------------------------------------------------------------------
-    #
-    #--------------------------------------------------------------------------------------
+Trying to use _gz_ on numeric(0), will raise an exception, while using it in a vector with NA will
+return NaN:
 
-    should "accept (from..to) operators" do
+    # Calling get on numeric(0) raises an exception
+	> oops1.gz
 
-      # Vectors can be created using (from..to) or (from...to) operators in place where
-      # R uses ':' notation.  (1..4) is a range that goes from 1 to 4 and (1...4) is a 
-      # range that goes from 1 to 3.
-      vec1 = R.c((1..4))
-      vec1.pp
+	RuntimeError: Cannot convert Vector to MDArray
+
+	> oops2.gz
+	NaN
+
+Method _gz_, does actually stand for _get zero_, i.e., it gets the zeroth element of an array.
+In this case using a Ruby indexing that starts with 0.  This method is actually just a call to
+method _get_ passing it argument _0_: get(0).  We can pass other arguments to method get to
+get the other elements in the array.
+
+    # Method get can be used with an index, to get a given element of a vector
+    > p vec.get(0)
+
+	1.0
+
+	> p vec.get(3)
+
+	4.0
+
+### The (from..to) and (from...to) operators
+
+In R ranges can be represented by using operator _:_, for example, (1:5) represents a range
+from 1 to 5 inclusive.  In SciCom we cannot use the _:_ operator, but we can use instead
+the standar Ruby range operators _.._ and _..._:
+
+
+    # Vectors can be created using (from..to) or (from...to) operators in place where
+    # R uses ':' notation.  (1..4) is a range that goes from 1 to 4 and (1...4) is a 
+	# range that goes from 1 to 3.
+    > vec1 = R.c((1..4))
+	> vec1.pp
+
+	[1] 1 2 3 4
+
+	> vec2 = R.c((1...4))
+	> vec2.pp
+
+	[1] 1 2 3
+
 
       # Method length return the number of elements in a vector
       assert_equal(4, vec1.length)
@@ -393,7 +339,3 @@ Obtain components of a complex number in polar coordinates
       vec.pp
 
     end
-
-  end
-  
-end
