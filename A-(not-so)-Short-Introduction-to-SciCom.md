@@ -65,7 +65,7 @@ only print the class name of the object and not it contents as in R.
 
     > puts traj
 
-    #<Trajectories:0x5c6918>
+    #<Trajectories:0xa0ff63>
 
 To see the contents of an object, one needs to access its components using the '.' operator:
 
@@ -117,7 +117,7 @@ that everything is fine:
 
     > puts traj.times
 
-    #<Renjin::Vector:0x1c233af>
+    #<Renjin::Vector:0x1b56ac7>
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
 actually only show the class name and vector 'times' in SciCom is actually a Renjin::Vector.
@@ -144,26 +144,26 @@ Let's now build the same examples as in SS4:  Three hospitals take part in a
 study. The Pitié Salpêtriere (which has not yet returned its data file, shame on them!),
 Cochin and Saint-Anne.  We first show the code in R and the the corresponding SciCom:
 
-> trajPitie <- new(Class="Trajectories")
-> trajCochin <- new(
-+     Class= "Trajectories",
-+     times=c(1,3,4,5),
-+     traj=rbind (
-+         c(15,15.1, 15.2, 15.2),
-+         c(16,15.9, 16,16.4),
-+         c(15.2, NA, 15.3, 15.3),
-+         c(15.7, 15.6, 15.8, 16)
-+     )
-+ )
-> trajStAnne <- new(
-+     Class= "Trajectories",
-+     times=c(1: 10, (6: 16) *2),
-+     traj=rbind(
-+         matrix (seq (16,19, length=21), ncol=21, nrow=50, byrow=TRUE),
-+         matrix (seq (15.8, 18, length=21), ncol=21, nrow=30, byrow=TRUE)
-+     )+rnorm (21*80,0,0.2)
-+ )
-
+    > trajPitie <- new(Class="Trajectories")
+    > trajCochin <- new(
+    +     Class= "Trajectories",
+    +     times=c(1,3,4,5),
+    +     traj=rbind (
+    +         c(15,15.1, 15.2, 15.2),
+    +         c(16,15.9, 16,16.4),
+    +         c(15.2, NA, 15.3, 15.3),
+    +         c(15.7, 15.6, 15.8, 16)
+    +     )
+    + )
+    > trajStAnne <- new(
+    +     Class= "Trajectories",
+    +     times=c(1: 10, (6: 16) *2),
+    +     traj=rbind(
+    +         matrix (seq (16,19, length=21), ncol=21, nrow=50, byrow=TRUE),
+    +         matrix (seq (15.8, 18, length=21), ncol=21, nrow=30, byrow=TRUE)
+    +     )+rnorm (21*80,0,0.2)
+    + )
+    
     trajPitie = Trajectories.new
     
     trajCochin = Trajectories.new(times: R.c(1,3,4,5),
@@ -182,4 +182,3 @@ Cochin and Saint-Anne.  We first show the code in R and the the corresponding Sc
     
     
 
-RubyComp finished at Mon Feb  1 15:17:51
