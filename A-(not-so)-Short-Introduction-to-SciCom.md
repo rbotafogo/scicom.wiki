@@ -1,4 +1,4 @@
-Author: Rodrigo Botafogo
+### Author: Rodrigo Botafogo
 
 Caveat: This article's name is actually a misnomer. This is not really a small introduction to
 SciCom, it is actually a comparison between SciCom's object oriented 
@@ -33,6 +33,7 @@ description.
 
 S4 defines classes by using the setClass function:
 
+
     # > setClass(
     # + Class="Trajectories",
     # + representation=representation(
@@ -41,11 +42,20 @@ S4 defines classes by using the setClass function:
     # + )
     # + )
     
+## Instance Variables
+
 In Ruby a class is defined by the keyword 'class'.  Every class should start with a capital 
-letter.  S4 'slots' are called 'instance variables' in Ruby.  In the example bellow, we create 
+letter.  S4 'slots' are called 'instance variables' in Ruby.  Differently from R's S4, 
+instance variables in Ruby do not have type information.  It should be clear though, that S4
+type information is also not a "compile" time type, since R is not compiled.  The type is 
+checked at runtime.  The same checking can be done in Ruby and we will do it later in this 
+document.
+
+In the example bellow, we create 
 class Trajectories with two instance variables, 'times' and 'matrix'.  We will not go over 
 the details of instance variables in Ruby, but here we created those variables with the 
 keyword 'attr_reader' and a colomn before the variables name:
+
 
     class Trajectories
     
@@ -58,21 +68,26 @@ keyword 'attr_reader' and a colomn before the variables name:
 In order to create a new instance of object Trajectories we call method new on the class and
 we can store the result in a varible (not an instance variable) as bellow:
 
+
     > traj = Trajectories.new
 
     
 We now have in variable 'traj' a Trajectories object.  In Ruby, printing variable 'traj' will 
 only print the class name of the object and not it contents as in R.  
 
+
     > puts traj
 
-    #<Trajectories:0xa0ff63>
+    #<Trajectories:0xe8130e>
 
 To see the contents of an object, one needs to access its components using the '.' operator:
+
 
     > puts traj.times
 
     
+
+## Constructor
 
 Since there is no content stored in 'times' nor 'matrix', nil is returned.  In order to add
 a value in the variables, we need to add a contructor the class Trajectories.  In R, a 
@@ -80,6 +95,7 @@ constructor is build by default, in Ruby, this has to be created by adding a met
 'initialize'.  In the example bellow, we will create the initializer that accepts two values,
 a 'times' value and a 'matrix' value and they are used to initialize the value of the 
 instance variables:
+
 
     
     class Trajectories
@@ -107,22 +123,31 @@ in R, a range is represented as '(1:4)', in Ruby, the same range is represented 
 When passing arguments to an R funciton in R one uses the '=' sign after the slot name; in R,
 one uses the ':' operator after parameter's name as we can see bellow:
 
+
     # Create a Trajectories with the times vector [1, 2, 3, 4] and not matrix
     traj = Trajectories.new(times: R.c(1, 2, 3, 4))
     
     # Create a Trajectories with times and matrix
     traj2 = Trajectories.new(times: R.c(1, 3), matrix: R.matrix((1..4), ncol: 2))
     
+## Access to Instance Variables (to reach a slot)
+
+In order to access data in an instace variable the operator '.' is used.  In R, a similar
+result is obtained by use of the '@' operator, but SS4 does not recomend its use.  In SciCom,
+the '.' operator is the recomended way of accessing an instance variable.
+ 
 Now that we have created two trajectories, let's try to print its instance variables to see 
 that everything is fine:
 
+
     > puts traj.times
 
-    #<Renjin::Vector:0x1b56ac7>
+    #<Renjin::Vector:0x15eb320>
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
 actually only show the class name and vector 'times' in SciCom is actually a Renjin::Vector.
 In order to print the content of a SciCom object we use method 'pp' as follows:
+
 
     > traj.times.pp
 
@@ -130,6 +155,7 @@ In order to print the content of a SciCom object we use method 'pp' as follows:
 
 We now have the expected value.  Note that the 'times' vector is printed exactly as it would
 if we were using GNU R.  Let's now take a look at variable 'traj2':
+
 
     > traj2.times.pp
 
@@ -144,6 +170,7 @@ if we were using GNU R.  Let's now take a look at variable 'traj2':
 Let's now build the same examples as in SS4:  Three hospitals take part in a 
 study. The Pitié Salpêtriere (which has not yet returned its data file, shame on them!),
 Cochin and Saint-Anne.  We first show the code in R and the the corresponding SciCom:
+
 
     > trajPitie <- new(Class="Trajectories")
     > trajCochin <- new(
@@ -165,6 +192,9 @@ Cochin and Saint-Anne.  We first show the code in R and the the corresponding Sc
     +     )+rnorm (21*80,0,0.2)
     + )
     
+This same code in SciCom becomes:
+
+
     trajPitie = Trajectories.new
     
     trajCochin = Trajectories.new(times: R.c(1,3,4,5),
@@ -174,12 +204,77 @@ Cochin and Saint-Anne.  We first show the code in R and the the corresponding Sc
                                     R.c(15.2, NA, 15.3, 15.3),
                                     R.c(15.7, 15.6, 15.8, 16)))
     
-    trajStAnne = Trajectories.new(times: R.c((1..10), R.c(6..16) * 2),
-                                  matrix: (R.rbind(
-                                            R.matrix(R.seq(16, 19, length: 21), ncol: 21,
-                                                     nrow: 50, byrow: true),
-                                            R.matrix(R.seq(15.8, 18, length: 21), ncol: 21,
-                                                     nrow: 30, byrow: true)) + R.rnorm(21*80, 0, 0.2)))
+    trajStAnne =
+      Trajectories.new(times: R.c((1..10), R.c(6..16) * 2),
+                       matrix: (R.rbind(
+                                 R.matrix(R.seq(16, 19, length: 21), ncol: 21,
+                                          nrow: 50, byrow: true),
+                                 R.matrix(R.seq(15.8, 18, length: 21), ncol: 21,
+                                          nrow: 30, byrow: true)) + R.rnorm(21*80, 0, 0.2)))
     
     
+Let's check that the 'times' and 'matrix' instace variables were correctly set:
+
+
+    > trajCochin.times.pp
+
+    [1] 1 3 4 5
+
+    > trajCochin.matrix.pp
+
+         [,1] [,2] [,3] [,4]
+    [1,]   15 15,1 15,2 15,2
+    [2,]   16 15,9   16 16,4
+    [3,] 15,2   NA 15,3 15,3
+    [4,] 15,7 15,6 15,8   16
+
+    > trajStAnne.times.pp
+
+    [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
+
+We will not at this time print trajStAnne.matrix, since this is a huge matrix and the result
+would just take too much space.  Later we will print just a partial view of the matrix.
+
+
+## Default Values
+
+Default values are very useful and quite often used in Ruby programs.  Although SS4 does not
+recommend its use, there are many cases in which default values are useful and make code simpler.
+We have already seen default values in this document, with the default being 'nil'.  This was
+necessary in order to be able to create our constructor and passing it the propoper values.  
+
+In the example bellow, one important aspect of interfacing SciCom with R is presented.  In R,
+everythink is a vector, including scalars.  Since SciCom is Ruby code, it has normal scalars
+which are not vectors.  When passing scalars to functions one can use normal Ruby scalars as 
+they will be automatically converted to vectors.  Now, if the scalar is not part of a function
+argument, then the vectors needs to be explicity created by use of the method R.i.  We give 
+here an example:
+
+
+    class TrajectoriesBis
+    
+      attr_reader :times
+      attr_reader :matrix
+    
+      # notice that we use R.i(1) to create a vector from scalar '1'
+      def initialize(times: R.i(1), matrix: R.matrix(0))
+        @times = times
+        @matrix = matrix
+      end
+      
+    end
+    
+    traj_bis = TrajectoriesBis.new
+    
+Let's take a look at our new class:
+
+
+    > traj_bis.times.pp
+
+    [1] 1
+
+    > traj_bis.matrix.pp
+
+         [,1]
+    [1,]    0
 
