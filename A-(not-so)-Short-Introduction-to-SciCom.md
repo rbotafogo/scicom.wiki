@@ -1,4 +1,5 @@
 Author: Rodrigo Botafogo
+
 Caveat: This article's name is actually a misnomer. This is not really a small introduction to
 SciCom, it is actually a comparison between SciCom's object oriented 
 features and R's S4 object oriented model.  This paper is a shameless rip off of 
@@ -137,8 +138,8 @@ if we were using GNU R.  Let's now take a look at variable 'traj2':
     > traj2.matrix.pp
 
          [,1] [,2]
-[1,]    1    3
-[2,]    2    4
+    [1,]    1    3
+    [2,]    2    4
 
 Let's now build the same examples as in SS4:  Three hospitals take part in a 
 study. The Pitié Salpêtriere (which has not yet returned its data file, shame on them!),
