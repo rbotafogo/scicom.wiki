@@ -1,4 +1,4 @@
-### Author: Rodrigo Botafogo
+Author: Rodrigo Botafogo
 
 Caveat: This article's name is actually a misnomer. This is not really a small introduction to
 SciCom, it is actually a comparison between SciCom's object oriented 
@@ -72,13 +72,15 @@ we can store the result in a varible (not an instance variable) as bellow:
     > traj = Trajectories.new
 
     
+
 We now have in variable 'traj' a Trajectories object.  In Ruby, printing variable 'traj' will 
 only print the class name of the object and not it contents as in R.  
 
 
     > puts traj
 
-    #<Trajectories:0xe8130e>
+    #<Trajectories:0x1b15351>
+
 
 To see the contents of an object, one needs to access its components using the '.' operator:
 
@@ -86,6 +88,7 @@ To see the contents of an object, one needs to access its components using the '
     > puts traj.times
 
     
+
 
 ## Constructor
 
@@ -142,7 +145,8 @@ that everything is fine:
 
     > puts traj.times
 
-    #<Renjin::Vector:0x15eb320>
+    #<Renjin::Vector:0x1183caa>
+
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
 actually only show the class name and vector 'times' in SciCom is actually a Renjin::Vector.
@@ -151,7 +155,8 @@ In order to print the content of a SciCom object we use method 'pp' as follows:
 
     > traj.times.pp
 
-    [1] 1 2 3 4
+        [1] 1 2 3 4
+    
 
 We now have the expected value.  Note that the 'times' vector is printed exactly as it would
 if we were using GNU R.  Let's now take a look at variable 'traj2':
@@ -159,13 +164,15 @@ if we were using GNU R.  Let's now take a look at variable 'traj2':
 
     > traj2.times.pp
 
-    [1] 1 3
+        [1] 1 3
+    
 
     > traj2.matrix.pp
 
-         [,1] [,2]
+             [,1] [,2]
     [1,]    1    3
     [2,]    2    4
+    
 
 Let's now build the same examples as in SS4:  Three hospitals take part in a 
 study. The Pitié Salpêtriere (which has not yet returned its data file, shame on them!),
@@ -218,19 +225,22 @@ Let's check that the 'times' and 'matrix' instace variables were correctly set:
 
     > trajCochin.times.pp
 
-    [1] 1 3 4 5
+        [1] 1 3 4 5
+    
 
     > trajCochin.matrix.pp
 
-         [,1] [,2] [,3] [,4]
+             [,1] [,2] [,3] [,4]
     [1,]   15 15,1 15,2 15,2
     [2,]   16 15,9   16 16,4
     [3,] 15,2   NA 15,3 15,3
     [4,] 15,7 15,6 15,8   16
+    
 
     > trajStAnne.times.pp
 
-    [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
+        [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
+    
 
 We will not at this time print trajStAnne.matrix, since this is a huge matrix and the result
 would just take too much space.  Later we will print just a partial view of the matrix.
@@ -241,14 +251,10 @@ would just take too much space.  Later we will print just a partial view of the 
 Default values are very useful and quite often used in Ruby programs.  Although SS4 does not
 recommend its use, there are many cases in which default values are useful and make code simpler.
 We have already seen default values in this document, with the default being 'nil'.  This was
-necessary in order to be able to create our constructor and passing it the propoper values.  
+necessary in order to be able to create our constructor and passing it the propoper values.
 
-In the example bellow, one important aspect of interfacing SciCom with R is presented.  In R,
-everythink is a vector, including scalars.  Since SciCom is Ruby code, it has normal scalars
-which are not vectors.  When passing scalars to functions one can use normal Ruby scalars as 
-they will be automatically converted to vectors.  Now, if the scalar is not part of a function
-argument, then the vectors needs to be explicity created by use of the method R.i.  We give 
-here an example:
+In the example bellow, a class TrajectoriesBis is created with default value 1 for times and a 
+matrix with no elements in matrix.
 
 
     class TrajectoriesBis
@@ -256,8 +262,7 @@ here an example:
       attr_reader :times
       attr_reader :matrix
     
-      # notice that we use R.i(1) to create a vector from scalar '1'
-      def initialize(times: R.i(1), matrix: R.matrix(0))
+      def initialize(times: 1, matrix: R.matrix(0))
         @times = times
         @matrix = matrix
       end
@@ -271,10 +276,144 @@ Let's take a look at our new class:
 
     > traj_bis.times.pp
 
-    [1] 1
+    undefined method `pp' for 1:Fixnum
+
+Well, not exactly what we had in mind.  We got an error saying that .pp is undefined for 
+Fixnum.  In R, numbers are automatically converted to vectors, but this is not the case
+in Ruby and SciCom.  In Ruby, numbers are numbers and vectors are vectors.  In the 
+initialize method above, we stored 1 in variable @times and 1 is a number.  Method .pp is
+only available for R objects.  
+
+In order to fix this, we need to fix our initializer to convert number 1 to a vector with
+one element of value 1.  SciCom provides the method R.i to do this conversion.  
+
+When calling an R function that expects a number as argument, this conversion is
+automatically done by SciCom; however, in the initialize method, there is no indication 
+to SciCom that variable @times is actually a SciCom variable, since there is no type 
+information.  In this case, we need to be explicit and use R.i:
+
+
+    class TrajectoriesBis
+    
+      attr_reader :times
+      attr_reader :matrix
+    
+      # Use R.i to convert number 1 to a vector
+      def initialize(times: R.i(1), matrix: R.matrix(0))
+        @times = times
+        @matrix = matrix
+      end
+      
+    end
+    
+    traj_bis = TrajectoriesBis.new
+    
+    > traj_bis.times.pp
+
+        [1] 1
+    
 
     > traj_bis.matrix.pp
 
-         [,1]
+             [,1]
     [1,]    0
+    
+
+## To Remove an Object
+
+As far as I know, there isn't a good way of removing a defined class, but there might be
+one and the interested user is directed to google it!  In principle, there should not be
+any real need to remove a defined class.  Both in R and SciCom, large programs are usually
+written in a file and the file loaded.  If one writes a wrong class, the better solution is
+to correct it on and then load it again.  If the class is written directly on the console,
+then leaving it there will not have any serious impact.
+
+
+## The Empty Object
+
+When a Trajectories is created with new, and no argument is given, all its instance variables
+will have the default nil value.  Since Ruby has no type information, then there is only one
+type (or actually no type) of nil.  To check if a variable is empty, we check it agains the nil
+value.
+
+
+## To See an Object
+
+Ruby has very strong meta-programming features, in particular, one can use instrospection to 
+see methods and instance variables from a given class.  Method 'instance_variables' shows all
+the instace variables of an object:
+
+
+    > puts traj.instance_variables
+
+    @times
+@matrix
+
+
+The description of all meta-programming features of Ruby is well beyond the scope of this 
+document, but it is a very frequent a powerful feature of Ruby, that makes programming in
+Ruby a different experience than programming in other languages.
+
+
+## Methods
+
+Methods are a fundamental feature of object oriented programming. We will now extend our class
+Trajectories to add methods to it.  In SS4, a method 'plot' is added to Trajectories.  At this
+point, Renjin and SciCom do not yet have ploting capabilities, so we will have to skip this 
+method and go directly to the implementation of the 'print' method.
+
+Bellow is the R code for method print:
+
+
+    > setMethod ("print","Trajectories",
+    + function(x,...){
+    + cat("*** Class Trajectories, method Print *** 
+    ")
+    + cat("* Times ="); print (x@times)
+    + cat("* Traj = 
+    "); print (x@traj)
+    + cat("******* End Print (trajectories) ******* 
+    ")
+    + }
+    + )
+    
+Now the same code for class Trajectories in Scicom.  In general methods are defined in a class
+together with all the class definition.  We will first use this approach. Later, we will show
+how to 'reopen' a class to add new methods to it.
+
+
+    class Trajectories
+      
+      attr_reader :times
+      attr_reader :matrix
+    
+      #
+      # 
+      #
+      def initialize(times: nil, matrix: nil)
+        @times = times
+        @matrix = matrix
+      end
+    
+      def print
+        puts("*** Class Trajectories, method Print *** ")
+        @times.pp
+        @matrix.pp
+        puts("******* End Print (trajectories) ******* ")
+      end
+      
+    end
+    
+    > trajCochin.print
+
+    *** Class Trajectories, method Print *** 
+    [1] 1 3 4 5
+         [,1] [,2] [,3] [,4]
+    [1,]   15 15,1 15,2 15,2
+    [2,]   16 15,9   16 16,4
+    [3,] 15,2   NA 15,3 15,3
+    [4,] 15,7 15,6 15,8   16
+    
+    ******* End Print (trajectories) ******* 
+
 
