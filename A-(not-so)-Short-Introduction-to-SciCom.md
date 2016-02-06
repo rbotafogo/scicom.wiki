@@ -70,7 +70,7 @@ we can store the result in a varible (not an instance variable) as bellow:
 
 
     > traj = Trajectories.new
-
+    
     
 
 We now have in variable 'traj' a Trajectories object.  In Ruby, printing variable 'traj' will 
@@ -78,17 +78,17 @@ only print the class name of the object and not it contents as in R.
 
 
     > puts traj
-
-    #<Trajectories:0x1b15351>
-
+    
+    #<Trajectories:0x371d89>
+    
 
 To see the contents of an object, one needs to access its components using the '.' operator:
 
 
     > puts traj.times
-
     
-
+    
+    
 
 ## Constructor
 
@@ -144,9 +144,9 @@ that everything is fine:
 
 
     > puts traj.times
-
-    #<Renjin::Vector:0x1183caa>
-
+    
+    #<Renjin::Vector:0x19fbb34>
+    
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
 actually only show the class name and vector 'times' in SciCom is actually a Renjin::Vector.
@@ -154,8 +154,8 @@ In order to print the content of a SciCom object we use method 'pp' as follows:
 
 
     > traj.times.pp
-
-        [1] 1 2 3 4
+    
+    [1] 1 2 3 4
     
 
 We now have the expected value.  Note that the 'times' vector is printed exactly as it would
@@ -163,13 +163,13 @@ if we were using GNU R.  Let's now take a look at variable 'traj2':
 
 
     > traj2.times.pp
-
-        [1] 1 3
+    
+    [1] 1 3
     
 
     > traj2.matrix.pp
-
-             [,1] [,2]
+    
+         [,1] [,2]
     [1,]    1    3
     [2,]    2    4
     
@@ -224,13 +224,13 @@ Let's check that the 'times' and 'matrix' instace variables were correctly set:
 
 
     > trajCochin.times.pp
-
-        [1] 1 3 4 5
+    
+    [1] 1 3 4 5
     
 
     > trajCochin.matrix.pp
-
-             [,1] [,2] [,3] [,4]
+    
+         [,1] [,2] [,3] [,4]
     [1,]   15 15,1 15,2 15,2
     [2,]   16 15,9   16 16,4
     [3,] 15,2   NA 15,3 15,3
@@ -238,8 +238,8 @@ Let's check that the 'times' and 'matrix' instace variables were correctly set:
     
 
     > trajStAnne.times.pp
-
-        [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
+    
+    [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     
 
 We will not at this time print trajStAnne.matrix, since this is a huge matrix and the result
@@ -309,13 +309,13 @@ information.  In this case, we need to be explicit and use R.i:
     traj_bis = TrajectoriesBis.new
     
     > traj_bis.times.pp
-
-        [1] 1
+    
+    [1] 1
     
 
     > traj_bis.matrix.pp
-
-             [,1]
+    
+         [,1]
     [1,]    0
     
 
@@ -345,10 +345,10 @@ the instace variables of an object:
 
 
     > puts traj.instance_variables
-
+    
     @times
-@matrix
-
+    @matrix
+    
 
 The description of all meta-programming features of Ruby is well beyond the scope of this 
 document, but it is a very frequent a powerful feature of Ruby, that makes programming in
@@ -381,6 +381,13 @@ Now the same code for class Trajectories in Scicom.  In general methods are defi
 together with all the class definition.  We will first use this approach. Later, we will show
 how to 'reopen' a class to add new methods to it.
 
+In this example, we are defining a method named 'print'.  We have being using method 'puts' to
+output data.  There is a Ruby method that is more flexible than puts and that we need to use to
+implement our function: 'print'. However, trying to use Ruby print inside the definition of 
+Trajectories's print will not work, as Ruby will understand that as a recursive call to print. 
+Ruby's print is defined inside the Kernel class, so, in order to call Ruby's print inside the
+definition of Trajectories's print we need to write 'Kernel.print'.
+
 
     class Trajectories
       
@@ -397,7 +404,9 @@ how to 'reopen' a class to add new methods to it.
     
       def print
         puts("*** Class Trajectories, method Print *** ")
+        Kernel.print("times = ")
         @times.pp
+        puts("traj =")
         @matrix.pp
         puts("******* End Print (trajectories) ******* ")
       end
@@ -405,15 +414,102 @@ how to 'reopen' a class to add new methods to it.
     end
     
     > trajCochin.print
-
+    
     *** Class Trajectories, method Print *** 
-    [1] 1 3 4 5
+    times = [1] 1 3 4 5
+    traj =
          [,1] [,2] [,3] [,4]
     [1,]   15 15,1 15,2 15,2
     [2,]   16 15,9   16 16,4
     [3,] 15,2   NA 15,3 15,3
     [4,] 15,7 15,6 15,8   16
-    
     ******* End Print (trajectories) ******* 
+    
+
+For Cochin, the result is correct. For Saint-Anne, print will display too much
+information. So we need a second method.
+
+Show is the default R method used to show an object when its name is written in the
+console. We thus define 'show' by taking into account the size of the object: if there are too
+many trajectories, 'show' posts only part of them.
+
+Here is the R code for method 'show':
+
+
+    > setMethod("show","Trajectories",
+    + function(object){
+    + cat("*** Class Trajectories, method Show *** 
+    ")
+    + cat("* Times ="); print(object@times)
+    + nrowShow <- min(10,nrow(object@traj))
+    + ncolShow <- min(10,ncol(object@traj))
+    + cat("* Traj (limited to a matrix 10x10) = 
+    ")
+    + print(formatC(object@traj[1:nrowShow,1:ncolShow]),quote=FALSE)
+    + cat("******* End Show (trajectories) ******* 
+    ")
+    + }
+    + )
+    
+Now, let's write it with SciCom.  This time though, we will not rewrite the whole Trajectories
+class, but just reopen it to add this specific method.  The next example has many interesting
+features of SciCom, some we have already seen, others will be described now:
+
+
+  * As we have already seen, to call an R function one uses the R.<function> notation.  There
+  is however another way: when the first argument to the R function is an R object such as a
+  matrix, a list, a vector, etc. we can use '.' notation to call the function.  This makes the 
+  function look like a method of the object.  For instance, R.nrow(@matrix), can be called by
+  doing @matrix.nrow;
+  * In R, every number is converted to a vector and this can be done with method R.i.  Converting
+  a vector with only one number back to a number can be done with method '.gz'.  So if @num is
+  an R vector that holds a number, then @num.gz is a number that can be used normally with Ruby
+  methods;
+  * R functions and Ruby methods can be used freely in SciCom.  We show bellow two different ways
+  of getting the minimum of a number, either by calling R.min or by getting the minimum of an 
+  array, with the min method;
+  * SciCom allows for method 'chaining'. Method chaining, also known as named parameter idiom, is 
+  a common syntax for invoking multiple method calls in object-oriented programming languages. 
+  Each method returns an object, allowing the calls to be chained together in a single statement 
+  without requiring variables to store the intermediate results.  For instance @matrix.nrow.gz, 
+  which returns the number of rows of the matrix as a number;
+  * Ranges in Ruby are represented by (x..y), where x is the beginning of the range and y its end.
+  An R matrix can be indexed by range, object@traj[1:nrowShow,1:ncolShow], the same result is 
+  obtained in SciCom by indexing @matrix[(1..nrow_show), (1..ncol_show)].  Observe that this
+  statement is then chained with the format function and with the pp method to print the matrix.
+  
+    class Trajectories
+    
+      def show
+        puts("*** Class Trajectories, method Show *** ")
+        Kernel.print("times = ")
+        @times.pp
+        nrow_show = [10, @matrix.nrow.gz].min
+        ncol_show = R.min(10, @matrix.ncol).gz
+        puts("* Traj (limited to a matrix 10x10) = ")
+        @matrix[(1..nrow_show), (1..ncol_show)].format(digits: 2, nsmall: 2).pp
+        puts("******* End Show (trajectories) ******* ")
+      end
+      
+    end
+    
+    > trajStAnne.show
+    
+    *** Class Trajectories, method Show *** 
+    times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
+    * Traj (limited to a matrix 10x10) = 
+          [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
+     [1,] " 16,01" "16,413" "16,492" "16,235" "16,626" "16,842" "16,651" "17,102" "17,138" "17,537"
+     [2,] "15,819" "16,437" "16,473" " 16,63" "16,608" "16,985" "16,913" "16,986" "17,418" "17,475"
+     [3,] "15,601" "16,454" "16,075" "16,443" "16,705" "16,826" "16,706" "17,302" "17,588" "17,146"
+     [4,] "15,733" "16,152" "16,131" "16,256" "16,523" "16,817" "16,766" "17,015" "17,422" "17,776"
+     [5,] "15,683" "16,051" "16,417" "16,755" "16,696" "16,534" "16,841" "16,916" "17,351" "17,268"
+     [6,] "16,034" "16,263" "16,037" "16,503" "17,163" "16,988" "17,166" "16,833" "17,134" "17,226"
+     [7,] "16,202" "16,016" "16,034" "16,718" "16,677" "16,486" "16,749" "16,907" "17,053" "17,631"
+     [8,] "15,797" "16,307" "16,184" "16,489" "16,805" "16,721" "16,358" "17,166" "17,462" "17,719"
+     [9,] "15,944" "16,268" "16,102" "16,782" "16,607" "16,979" " 16,32" "16,903" "17,193" "17,338"
+    [10,] "16,309" "16,256" "16,888" "16,293" "16,413" "16,859" "16,723" "17,127" "17,206" "17,394"
+    ******* End Show (trajectories) ******* 
+    
 
 
