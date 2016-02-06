@@ -34,6 +34,8 @@ description.
 S4 defines classes by using the setClass function:
 
 
+## Classes Declaration
+
     # > setClass(
     # + Class="Trajectories",
     # + representation=representation(
@@ -42,7 +44,7 @@ S4 defines classes by using the setClass function:
     # + )
     # + )
     
-## Instance Variables
+### Instance Variables
 
 In Ruby a class is defined by the keyword 'class'.  Every class should start with a capital 
 letter.  S4 'slots' are called 'instance variables' in Ruby.  Differently from R's S4, 
@@ -90,7 +92,7 @@ To see the contents of an object, one needs to access its components using the '
     
     
 
-## Constructor
+### Constructor
 
 Since there is no content stored in 'times' nor 'matrix', nil is returned.  In order to add
 a value in the variables, we need to add a contructor the class Trajectories.  In R, a 
@@ -133,7 +135,7 @@ one uses the ':' operator after parameter's name as we can see bellow:
     # Create a Trajectories with times and matrix
     traj2 = Trajectories.new(times: R.c(1, 3), matrix: R.matrix((1..4), ncol: 2))
     
-## Access to Instance Variables (to reach a slot)
+### Access to Instance Variables (to reach a slot)
 
 In order to access data in an instace variable the operator '.' is used.  In R, a similar
 result is obtained by use of the '@' operator, but SS4 does not recomend its use.  In SciCom,
@@ -246,7 +248,7 @@ We will not at this time print trajStAnne.matrix, since this is a huge matrix an
 would just take too much space.  Later we will print just a partial view of the matrix.
 
 
-## Default Values
+### Default Values
 
 Default values are very useful and quite often used in Ruby programs.  Although SS4 does not
 recommend its use, there are many cases in which default values are useful and make code simpler.
@@ -276,7 +278,7 @@ Let's take a look at our new class:
 
     > traj_bis.times.pp
 
-    undefined method `pp' for 1:Fixnum
+        undefined method `pp' for 1:Fixnum
 
 Well, not exactly what we had in mind.  We got an error saying that .pp is undefined for 
 Fixnum.  In R, numbers are automatically converted to vectors, but this is not the case
@@ -319,7 +321,7 @@ information.  In this case, we need to be explicit and use R.i:
     [1,]    0
     
 
-## To Remove an Object
+### To Remove an Object
 
 As far as I know, there isn't a good way of removing a defined class, but there might be
 one and the interested user is directed to google it!  In principle, there should not be
@@ -329,7 +331,7 @@ to correct it on and then load it again.  If the class is written directly on th
 then leaving it there will not have any serious impact.
 
 
-## The Empty Object
+### The Empty Object
 
 When a Trajectories is created with new, and no argument is given, all its instance variables
 will have the default nil value.  Since Ruby has no type information, then there is only one
@@ -337,7 +339,7 @@ type (or actually no type) of nil.  To check if a variable is empty, we check it
 value.
 
 
-## To See an Object
+### To See an Object
 
 Ruby has very strong meta-programming features, in particular, one can use instrospection to 
 see methods and instance variables from a given class.  Method 'instance_variables' shows all
@@ -499,17 +501,137 @@ features of SciCom, some we have already seen, others will be described now:
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] " 16,01" "16,413" "16,492" "16,235" "16,626" "16,842" "16,651" "17,102" "17,138" "17,537"
-     [2,] "15,819" "16,437" "16,473" " 16,63" "16,608" "16,985" "16,913" "16,986" "17,418" "17,475"
-     [3,] "15,601" "16,454" "16,075" "16,443" "16,705" "16,826" "16,706" "17,302" "17,588" "17,146"
-     [4,] "15,733" "16,152" "16,131" "16,256" "16,523" "16,817" "16,766" "17,015" "17,422" "17,776"
-     [5,] "15,683" "16,051" "16,417" "16,755" "16,696" "16,534" "16,841" "16,916" "17,351" "17,268"
-     [6,] "16,034" "16,263" "16,037" "16,503" "17,163" "16,988" "17,166" "16,833" "17,134" "17,226"
-     [7,] "16,202" "16,016" "16,034" "16,718" "16,677" "16,486" "16,749" "16,907" "17,053" "17,631"
-     [8,] "15,797" "16,307" "16,184" "16,489" "16,805" "16,721" "16,358" "17,166" "17,462" "17,719"
-     [9,] "15,944" "16,268" "16,102" "16,782" "16,607" "16,979" " 16,32" "16,903" "17,193" "17,338"
-    [10,] "16,309" "16,256" "16,888" "16,293" "16,413" "16,859" "16,723" "17,127" "17,206" "17,394"
+     [1,] " 15,96" "16,094" " 16,24" "16,433" "16,594" "16,463" "16,856" " 17,12" "17,226" "17,855"
+     [2,] "16,058" "15,952" " 16,36" "16,507" "16,531" "16,928" "16,684" "17,178" " 17,19" "17,312"
+     [3,] "16,017" "16,227" "16,253" " 16,58" "16,641" "16,609" "16,684" "16,997" "17,164" "17,217"
+     [4,] "16,133" "16,177" "16,441" "16,575" "16,721" "16,335" " 17,16" "17,334" "17,406" "17,274"
+     [5,] "15,899" "16,048" "16,493" "16,481" "16,934" "16,578" "16,811" " 17,46" "17,214" "17,156"
+     [6,] "16,378" "16,453" "16,295" " 16,06" "16,647" "16,909" "17,224" "16,916" "17,101" "17,067"
+     [7,] "16,116" "16,038" "16,476" "16,079" "16,637" " 16,86" "17,059" "16,832" "17,351" "17,288"
+     [8,] "16,127" "16,261" "16,149" "16,566" " 16,45" "16,844" "17,194" " 17,32" " 17,21" " 17,48"
+     [9,] "16,117" "16,377" " 15,98" "16,665" "16,446" "16,579" "17,042" "17,084" "17,258" "17,271"
+    [10,] "16,402" "16,042" "16,155" " 16,66" "16,337" "16,854" "16,759" "16,992" "17,021" "17,278"
     ******* End Show (trajectories) ******* 
     
+
+Our show method has the same problem as SS4, i.e., if an empty trajectories object is created and
+we try to 'show' it, it will generate an error.  Let's see it:
+
+
+    empty_traj = Trajectories.new
+    
+    > empty_traj.show
+
+    *** Class Trajectories, method Show *** 
+times =     undefined method `pp' for nil:NilClass
+
+    NoMethodError: undefined method `pp' for nil:NilClass
+         show at :6
+       <eval> at :1
+         eval at org/jruby/RubyKernel.java:976
+      console at T:/Rodrigo/Desenv/SciCom/examples/rbmarkdown.rb:61
+        <top> at T:RodrigoDesenvSciComxamples
+    ot_so.rb:533
+    
+In this example, we try to call method .pp on a nil (empty) object and this method is not
+defined.  In order to fix this, we can either prevent an empty trajectories class to be created,
+or make sure that method show will not choke on the empty object.  We will take the second 
+alternative, to follow SS4 and will check if either @times or @matrix are empty.  If either one
+of them is nil, then we will print a message saying so. 
+
+Although the first alternative, i.e., not allow for empty objects is a possibility in Ruby, 
+it seems that this is not the case for S4.
+
+
+    class Trajectories
+    
+      def show
+        if (@times.nil? || @matrix.nil?) 
+          puts("*** Class Trajectories is empty!! *** ")
+          return
+        end
+        puts("*** Class Trajectories, method Show *** ")
+        Kernel.print("times = ")
+        @times.pp
+        nrow_show = [10, @matrix.nrow.gz].min
+        ncol_show = R.min(10, @matrix.ncol).gz
+        puts("* Traj (limited to a matrix 10x10) = ")
+        puts @matrix.length.gz
+        @matrix[(1..nrow_show), (1..ncol_show)].format(digits: 2, nsmall: 2).pp
+        puts("******* End Show (trajectories) ******* ")
+      end
+      
+    end
+    
+    > empty_traj.show
+    
+    *** Class Trajectories is empty!! *** 
+    
+
+### Method count_missing
+
+In R, methods 'print' and 'show' are methods that already exist.  SS4 wants to add a method 
+called 'countMissing' which does not exist in R, and thus requires some special preparation. In
+Ruby, every method we've created is a new method that exists inside the class.  The fact that
+'print' happens to be also a method for class Kernel and 'show' is not, is not of special interest.
+Actually we've seen that in order to call method print from the Kernel class we had to call 
+Kernel.print.
+
+To create method 'count_missing' we just need to reopen the Trajectories class and add the 
+method the same way we've done with method 'show'. Again, let's first look at R's 'countMissing'
+and then at Ruby's:
+
+
+    > setMethod(
+    + f= "countMissing",
+    + signature= "Trajectories",
+    + definition=function(object){
+    + return(sum(is.na(object@traj)))
+    + }
+    + )
+    
+Here we introduce another particular case of SciCom.  R has many methods that have a '.' in 
+there names, such as 'is.na'.  In Ruby, the dot '.' is has a special meaning as it is the way
+we call a method on an object.  Doing 'R.is.na' will not work.  So, in SciCom, R functions that
+have a dot in then will have the dot substituted by '__'.  So, method is.na in SciCom, becomes 
+R.is__na.  In method count_missing we use method chaining and convert the final count to a number.
+
+
+    class Trajectories
+    
+      def count_missing
+        return @matrix.is__na.sum.gz
+      end
+    
+    end
+    
+    > puts trajCochin.count_missing
+    
+    1
+    
+
+### To See the Methods
+
+In order to see the methods we have defined so far, we call call on class Trajectories the method
+'instace_method' passing it one argument, 'false', as follows:
+
+
+    > puts Trajectories.instance_methods(false)
+    
+    count_missing
+    times
+    print
+    show
+    matrix
+    
+
+It is interesting to observe that we see our three methods 'count_missing', 'print' and 'show', but
+we also see two other methods 'times' and 'matrix', but those last two as far as we know are 
+just instance variables and not methods, right? More on that when we talk about Accessors.
+
+SciCom and Ruby, do not by default provide a way to see a method's code.  However, if the user uses
+a Ruby console such as Pry, then seeing methods and debugging is possible.  Pry, is beyond the
+scope of this document.
+
 
 
