@@ -1,14 +1,14 @@
 Author: Rodrigo Botafogo
 
-Caveat: This article's name is actually a misnomer. This is not really a small introduction to
-SciCom, it is actually a comparison between SciCom's object oriented 
-features and R's S4 object oriented model.  This paper is a shameless rip off of 
+This paper introduces and compares SciCom with R's S4.  It is a shameless rip off of 
 *A '(not so)' Short Introduction to S4*, https://cran.r-project.org/doc/contrib/Genolini-S4tutorialV0-5en.pdf by Christophe Genolini
 and follows the same structure and examples presented there.
 
-SciCom is a Ruby Gem that allows very tight integration between Ruby and R.  It's integration is
-much tigher and transparent from what one can see beetween RinRuby or similar solutions in Python
-such as PyPer (??), RPython and other solutions.  SciCom targets the Java Virtual Machine and it
+SciCom is a Ruby Gem (library) that allows very tight integration between Ruby and R.  
+It's integration is
+much tigher and transparent from what one can get beetween RinRuby or similar solutions in Python
+such as PypeR (https://pypi.python.org/pypi/PypeR/1.1.0), rpy2 (http://rpy2.bitbucket.org/) and 
+other similar solutions.  SciCom targets the Java Virtual Machine and it
 integrates with Renjin (http://www.renjin.org/), an R interpreter for Java.  
 
 From the Renjin page we can get the following description of Renjin and its objectives:
@@ -23,6 +23,31 @@ seamlessly integrated into any Java application. This dispenses with the need to
 libraries or to provide some form of communication between separate processes. These types of 
 interfaces are often the source of much agony because they place very specific demands on the 
 environment in which they run.
+
+We frenquently see on the web people asking: "which is better for data analysis: R or Python?" In
+This article we also have the objetive to try to answer this question.  As you will see, our 
+point is: "when in doubt about R or Python, use SciCom!"
+
+
+
+#### Limitations
+
+Unfortunately, SciCom has three main limitations, and although we think that "use Scicom!" is a 
+good catch phrase, at this point we don't see SciCom as being able to substitute R.  The three
+limitations are:
+
+* Renjin has implemented all of base R (maybe still some bugs, I don't know!), but there are still
+many packages that do not yet work with it.  Renjin is making huge steps forward, but for the
+standard R user, chances are that her preferred package does not yet run in Renjin;
+* Renjin does not implement any of the graph functionality such as plot or ggplot and has intention
+to do so.  Ruby has some graphing libraries, but they are still not "au par" with ggplot nor 
+matplotlib;
+* SciCom does not have a large user community.  Actually it does not even have a small user 
+community.  Without a user community, no free software can survive.  I hope this paper will help
+attract some people to this new community.
+
+
+# Bases of Object Programming
 
 In this paper, we will start our discussion from Part II of "The (not so) Short Introduction 
 to S4", which from now on we will reference as SS4 for "short S4". Interested readers are directed 
@@ -81,7 +106,7 @@ only print the class name of the object and not it contents as in R.
 
     > puts traj
     
-    #<Trajectories:0x371d89>
+    #<Trajectories:0x13faa70>
     
 
 To see the contents of an object, one needs to access its components using the '.' operator:
@@ -147,7 +172,7 @@ that everything is fine:
 
     > puts traj.times
     
-    #<Renjin::Vector:0x19fbb34>
+    #<Renjin::Vector:0x16924cb>
     
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
@@ -277,8 +302,9 @@ Let's take a look at our new class:
 
 
     > traj_bis.times.pp
-
-        undefined method `pp' for 1:Fixnum
+    
+    undefined method `pp' for 1:Fixnum
+    
 
 Well, not exactly what we had in mind.  We got an error saying that .pp is undefined for 
 Fixnum.  In R, numbers are automatically converted to vectors, but this is not the case
@@ -501,16 +527,16 @@ features of SciCom, some we have already seen, others will be described now:
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] " 15,96" "16,094" " 16,24" "16,433" "16,594" "16,463" "16,856" " 17,12" "17,226" "17,855"
-     [2,] "16,058" "15,952" " 16,36" "16,507" "16,531" "16,928" "16,684" "17,178" " 17,19" "17,312"
-     [3,] "16,017" "16,227" "16,253" " 16,58" "16,641" "16,609" "16,684" "16,997" "17,164" "17,217"
-     [4,] "16,133" "16,177" "16,441" "16,575" "16,721" "16,335" " 17,16" "17,334" "17,406" "17,274"
-     [5,] "15,899" "16,048" "16,493" "16,481" "16,934" "16,578" "16,811" " 17,46" "17,214" "17,156"
-     [6,] "16,378" "16,453" "16,295" " 16,06" "16,647" "16,909" "17,224" "16,916" "17,101" "17,067"
-     [7,] "16,116" "16,038" "16,476" "16,079" "16,637" " 16,86" "17,059" "16,832" "17,351" "17,288"
-     [8,] "16,127" "16,261" "16,149" "16,566" " 16,45" "16,844" "17,194" " 17,32" " 17,21" " 17,48"
-     [9,] "16,117" "16,377" " 15,98" "16,665" "16,446" "16,579" "17,042" "17,084" "17,258" "17,271"
-    [10,] "16,402" "16,042" "16,155" " 16,66" "16,337" "16,854" "16,759" "16,992" "17,021" "17,278"
+     [1,] "16,287" "16,452" "16,245" "16,337" "16,383" "16,387" "16,789" "16,806" "17,317" "17,401"
+     [2,] "16,247" "16,384" "15,941" " 16,26" "16,382" "16,797" "16,899" "17,256" "16,922" "17,544"
+     [3,] "16,157" "15,954" " 15,95" "16,416" "16,625" "16,767" "  16,9" "16,827" "17,343" "17,473"
+     [4,] "15,649" "15,878" "  16,4" " 16,31" "16,388" " 16,85" " 16,82" "17,147" "16,865" "17,577"
+     [5,] "16,234" "16,476" "16,166" "16,539" "16,704" "16,377" "17,046" "16,869" " 17,43" "17,716"
+     [6,] "16,033" "15,897" "16,357" "16,613" "16,604" "16,963" "16,876" "16,997" "17,602" " 17,18"
+     [7,] "15,865" "16,161" "16,518" "16,701" "16,467" "16,613" "17,265" "17,322" "17,083" "17,073"
+     [8,] " 15,92" "16,048" "16,006" "16,356" "17,025" "16,973" "16,619" " 16,99" "16,763" " 17,48"
+     [9,] "16,087" "16,346" "16,361" "15,921" "16,616" "16,816" "16,859" "17,245" "17,255" "17,467"
+    [10,] "15,619" "16,143" "16,396" "16,637" "16,761" "16,867" "16,887" "16,774" "17,035" "16,965"
     ******* End Show (trajectories) ******* 
     
 
@@ -521,9 +547,10 @@ we try to 'show' it, it will generate an error.  Let's see it:
     empty_traj = Trajectories.new
     
     > empty_traj.show
-
+    
     *** Class Trajectories, method Show *** 
-times =     undefined method `pp' for nil:NilClass
+    times = undefined method `pp' for nil:NilClass
+    
 
     NoMethodError: undefined method `pp' for nil:NilClass
          show at :6
@@ -556,7 +583,6 @@ it seems that this is not the case for S4.
         nrow_show = [10, @matrix.nrow.gz].min
         ncol_show = R.min(10, @matrix.ncol).gz
         puts("* Traj (limited to a matrix 10x10) = ")
-        puts @matrix.length.gz
         @matrix[(1..nrow_show), (1..ncol_show)].format(digits: 2, nsmall: 2).pp
         puts("******* End Show (trajectories) ******* ")
       end
@@ -632,6 +658,411 @@ just instance variables and not methods, right? More on that when we talk about 
 SciCom and Ruby, do not by default provide a way to see a method's code.  However, if the user uses
 a Ruby console such as Pry, then seeing methods and debugging is possible.  Pry, is beyond the
 scope of this document.
+
+
+## Construction
+
+Every class in Ruby has a constructor, if not explicitly defined, at least implicitly.  Method
+initialize is the constructor method and the one that coordinates the whole construction process.
+
+
+### Inspector
+
+There is no default 'inspector' in Ruby as is R, although there is nothing that prevents the 
+developer to inspect and validate the imput. For example, in the object Trajectories, one may 
+want to check that the number of elements in 'times' is equal to the number of columns in 'matrix'
+and if they are not, issue an error.  In order to understand why this is restriction, the user is
+again directed to SS4.
+
+Here we show the R code for this validation:
+
+
+    > setClass(
+    + Class="Trajectories",
+    + representation(times="numeric",traj="matrix"),
+    + validity=function(object){
+    + cat("~~~ Trajectories: inspector ~~~ 
+    ")
+    + if(length(object@times)!=ncol(object@traj)){
+    + stop ("[Trajectories: validation] the number of temporal measurements does not correspond
+    + }else{}
+    + return(TRUE)
+    + }
+    + )
+    
+In order to implement this validation we will coordinate it in the initialize method.
+
+
+    class Trajectories
+    
+      def initialize(times: nil, matrix: nil)
+        @times = times
+        @matrix = matrix
+    
+        # validate the input, to make sure that size of @times and the number of columns in
+        # @matrix are the same
+        puts ("~~~ Trajectories: inspector ~~~ ")
+        raise "[Trajectories: validation] the number of temporal measurements does not correspond with the number of columns in the matrix" if (@times.length.gz != @matrix.ncol.gz)
+    
+        # show the object just created
+        show
+        
+      end
+    
+    end
+    
+    
+Let's first create a Trajectories that validades fine, i.e., the number of elements in @times is
+equal to the number of columns of the matrix.  In this case, we will show a message saying that
+validation was done and then print the object.
+
+
+    > ok = Trajectories.new(times: R.c(1..2), matrix: R.matrix((1..2), ncol: 2))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2
+    * Traj (limited to a matrix 10x10) = 
+    [1] "1" "2"
+    ******* End Show (trajectories) ******* 
+    
+
+Now, if we try to create a Trajectories that does not pass the validation criteria, our code 
+will raise an exception.  Exceptions are a standard way to deal with errors in Ruby code and 
+many other object oriented languages.  The interested reader should look for further documentation
+on exception in the web.
+
+
+    > error = Trajectories.new(times: R.c(1..3), matrix: R.matrix((1..2), ncol: 2))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    [Trajectories: validation] the number of temporal measurements does not correspond with the number of columns in the matrix
+    
+
+The validation above does not consider the case when an empty object is created.  Here we will
+check to see if either times or matrix are nil, if either one of them is nil, then we will raise
+an exception and interrupt the creation of the object.  We also create a method validate that is
+called from our initialize method.
+
+
+    class Trajectories
+    
+      def initialize(times: nil, matrix: nil)
+        @times = times
+        @matrix = matrix
+    
+        # call method validate to validate our imput
+        validate
+    
+        # show the object just created
+        show
+        
+      end
+    
+      def validate
+    
+        # Let's first check that we do not have an empty object
+        raise "Neither times nor matrix can be an empty object" if (@times.nil? || @matrix.nil?)
+        
+        # validate the input, to make sure that size of @times and the number of columns in
+        # @matrix are the same
+        puts ("~~~ Trajectories: inspector ~~~ ")
+        #raise "[Trajectories: validation] the number of temporal measurements does not correspond with the number of columns in the matrix" if (@times&.length != @matrix&.ncol.gz)
+        
+      end
+    
+    end
+    
+Let's try then creating an empty object:
+
+
+    > error = Trajectories.new
+    
+    Neither times nor matrix can be an empty object
+    
+
+Another example:
+
+
+    > error = Trajectories.new(times: 1)
+    
+    Neither times nor matrix can be an empty object
+    
+
+The 'initialize' method is called ONLY during the initial creation of the object. If any instance
+variable is later modified, no control is done. At this moment though, there is no way to change
+the value of any of our instance variables.
+
+
+    > error.times = R.c(1, 2, 3)
+    
+    undefined method `times=' for nil:NilClass
+    
+
+### The Initializator
+
+As we have seen, method 'initialize' is the main object creator orchestrator.  This method can be
+as complex as needed.  So, let's get on with some improvements to our Trajectories class.
+
+It would be rather pleasant that the columns of the matrix of the trajectories have names, the 
+names of measurements times. In the same way, the lines could be subscripted by a number of 
+individual.
+
+To do this in R, one also uses method initialize:
+
+
+    > setMethod(
+    + f="initialize",
+    + signature="Trajectories",
+    + definition=function(.Object,times,traj){
+    + cat("~~~ Trajectories: initializator ~~~ 
+    ")
+    + colnames(traj) <- paste("T",times,sep="")
+    + rownames(traj) <- paste("I",1:nrow(traj),sep= "")
+    + .Object@traj <- traj # Assignment of the slots
+    + .Object@times <- times
+    + return(.Object) # return of the object
+    + }
+    + )
+    
+Let's do this change to our 'initialize' method; however, before that, we need to introduce
+a new characteristic of SciCom.  In R, it is possible to assign a value to the result of a 
+function.  For example, 'rownames(x) <- c("v1", "v2", "v3")'.  Assigning to functions that way
+is not possible in Ruby.  In order to do this assignment we need to introduce method 'fassign'.
+The above assignment is then writen in SciCom as 'x.fassign(:rownames, R.c("v1", "v2", "v3")),
+where the first argument to function fassign is the function name preceded by ':'.
+
+
+    class Trajectories
+    
+      def initialize(times: nil, matrix: nil)
+        @times = times
+        @matrix = matrix
+    
+        # call method validate to validate our imput
+        validate
+    
+        # Add row  names
+        puts ("~~~ Trajectories: initializator ~~~ ")
+        @matrix.fassign(:colnames, R.paste("T", @times, sep: ""))
+        @matrix.fassign(:rownames, R.paste("I", (1..@matrix.nrow.gz), sep: ""))
+    
+        # show the object just created
+        show
+        
+      end
+    
+    end
+    
+    > traj = Trajectories.new(times: R.c(1,2,4,8), matrix: R.matrix((1..8),nrow: 2))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    ~~~ Trajectories: initializator ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2 4 8
+    * Traj (limited to a matrix 10x10) = 
+       T1  T2  T4  T8 
+    I1 "1" "3" "5" "7"
+    I2 "2" "4" "6" "8"
+    ******* End Show (trajectories) ******* 
+    
+
+Another example:
+
+
+    > error = Trajectories.new(times: R.c(1,2,4,8), matrix: R.matrix((1..8), nrow: 2))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    ~~~ Trajectories: initializator ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2 4 8
+    * Traj (limited to a matrix 10x10) = 
+       T1  T2  T4  T8 
+    I1 "1" "3" "5" "7"
+    I2 "2" "4" "6" "8"
+    ******* End Show (trajectories) ******* 
+    
+
+Note that we still call our 'validate' method and it is still an error to create an empty 
+Trajectories or one in which the sizes are wrong:
+
+
+    > error = Trajectories.new(times: R.c(1, 2, 48), matrix: R.matrix((1..8), nrow: 2))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    ~~~ Trajectories: initializator ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1]  1  2 48
+    * Traj (limited to a matrix 10x10) = 
+    "subscript out of bounds: "
+    private method `format' called for nil:NilClass
+    
+
+A constructor does not necessarily take the instance variable of the object as argument. For
+example, if we know (that is not the case in reality, but let us imagine so) that the
+BMI increases by 0.1 every week, we could build trajectories by providing the number
+of weeks and the initial weights.  
+
+First the code in R, we skip the definition of class TrajectoriesBis:
+
+
+    > setMethod ("initialize",
+    + "TrajectoriesBis",
+    + function(.Object,nbWeek,BMIinit){
+    + traj <- outer(BMIinit,1:nbWeek,function(init,week){return(init+0.1*week)})
+    + colnames(traj) <- paste("T",1:nbWeek,sep="")
+    + rownames(traj) <- paste("I",1:nrow(traj),sep="")
+    + .Object@times <- 1:nbWeek
+    + .Object@traj <- traj
+    + return(.Object)
+    + }
+    + )
+    
+Now, let's make a TrajectoriesBis in SciCom.  Here again, we should point out some characteristics
+of our code:
+
+* We made initialize with two positional arguments, instead of named arguments, i.e., the first
+argument is the number of weeks and the second bmi_init.  Is this case, when making a new object the
+position of the arguments is important and there is no way to pass the argument by name;
+* R function outer was called as if a method from bmi_init using dot notation, although one could
+use R.outer without problem;
+* Function 'outer' expects an R function as its 3rd argument.  In order to build an R function from
+SciCom, we need to pass the function definition as a string to R.eval.
+
+
+    class TrajectoriesBis
+    
+      attr_reader :times
+      attr_reader :matrix
+    
+      def initialize(number_weeks, bmi_init)
+        @matrix = bmi_init.outer((1..number_weeks), 
+                                 R.eval("function(init, week) {return(init + 0.1 * week)}"))
+        @times = number_weeks
+      end
+      
+    end
+    
+    traj_bis = TrajectoriesBis.new(4, R.c(16,17,15.6))
+    
+    > traj_bis.matrix.pp
+    
+         [,1] [,2] [,3] [,4]
+    [1,] 16,1 16,2 16,3 16,4
+    [2,] 17,1 17,2 17,3 17,4
+    [3,] 15,7 15,8 15,9   16
+    
+
+Is is always possible to pass a Ruby variable to any string, by interpolating it into the string.
+To interpolate a variable into a string we put the variable inside .  As an example, let's 
+assume that we will also require the BMI increase as a parameter for the constructor:
+
+
+    class TrajectoriesBis
+    
+      def initialize(number_weeks, bmi_init, increment)
+        @matrix = bmi_init.outer((1..number_weeks), 
+                                 R.eval("function(init, week) {return(init + #{increment} * week)}"))
+        @times = number_weeks
+      end
+      
+    end
+    
+    traj_bis = TrajectoriesBis.new(4, R.c(16,17,15.6), 0.3)
+    
+    > traj_bis.matrix.pp
+    
+         [,1] [,2] [,3] [,4]
+    [1,] 16,3 16,6 16,9 17,2
+    [2,] 17,3 17,6 17,9 18,2
+    [3,] 15,9 16,2 16,5 16,8
+    
+
+### Constructors for Users
+
+Many times, it is interesting to have different ways of constructing an object depending on 
+what information our users have or want to provide to the constructor.  Although we have only one 
+initialize method, we can create multiple methods, that do some preprocessing and then call the 
+initialize method to carry out the object building.
+
+In order to do that, we use what are called class methods, instead of instance methods.  all the
+methods we've created so far are instance methods, class methods are defined by prepending the 
+self keyword to the methods name.  Still using the assumption that the BMI will grow by 0.1 per
+week, let's define a regular trajectory without having to define a TrajectoriesBis as above:
+
+
+    > regularTrajectories <- function(nbWeek,BMIinit) {
+    + traj <- outer(BMIinit,1:nbWeek,function(init,week){return(init+0.1*week)})
+    + times <- 1: nbWeek
+    + return(new(Class="Trajectories",times=times,traj=traj))
+    + }
+    > regularTrajectories(nbWeek=3,BMIinit=c(14,15,16))
+    
+Notice how method 'regular' is defined as 'self.regular', making it a class method.  The last
+statement of the method definition is actually a call to the Trajectories contructor 'new' passing
+the calculated values for times and matrix.
+
+Notice also how method regular is called, similar to the way new is called by adding it after class
+Trajectories name: 'Trajectories.regular'. 
+
+
+    
+    class Trajectories
+    
+      def self.regular(number_weeks: nil, bmi_init: nil)
+        matrix = bmi_init.outer((1..number_weeks),
+                                R.eval("function(init, week) {return(init + 0.1 * week)}"))
+        times = R.c((1..number_weeks))
+        Trajectories.new(times: times, matrix: matrix)
+      end
+      
+    end
+    
+    
+    > regular = Trajectories.regular(bmi_init: R.c(14, 15, 16), number_weeks: 3)
+    
+    ~~~ Trajectories: inspector ~~~ 
+    ~~~ Trajectories: initializator ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2 3
+    * Traj (limited to a matrix 10x10) = 
+       T1     T2     T3    
+    I1 "14,1" "14,2" "14,3"
+    I2 "15,1" "15,2" "15,3"
+    I3 "16,1" "16,2" "16,3"
+    ******* End Show (trajectories) ******* 
+    
+
+We have already seen that constructors can be as complex as needed, calling other methods and doing
+calculations on the received parameters.  On this last example, we will check if the times 
+variable was provided. If it is not provided, then we will use matrix columns to define the times:
+
+
+    
+    class Trajectories
+    
+      def self.init(times: nil, matrix: nil)
+        times = R.c((1..matrix.ncol.gz)) if times.nil?
+        Trajectories.new(times: times, matrix: matrix)
+      end
+    
+    end
+        
+    
+    > traj = Trajectories.init(matrix: R.matrix((1..8), ncol: 4))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    ~~~ Trajectories: initializator ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2 3 4
+    * Traj (limited to a matrix 10x10) = 
+       T1  T2  T3  T4 
+    I1 "1" "3" "5" "7"
+    I2 "2" "4" "6" "8"
+    ******* End Show (trajectories) ******* 
+    
+
+## Accessors
 
 
 
