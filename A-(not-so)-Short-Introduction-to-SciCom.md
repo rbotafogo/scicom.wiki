@@ -527,16 +527,16 @@ features of SciCom, some we have already seen, others will be described now:
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] "16,287" "16,452" "16,245" "16,337" "16,383" "16,387" "16,789" "16,806" "17,317" "17,401"
-     [2,] "16,247" "16,384" "15,941" " 16,26" "16,382" "16,797" "16,899" "17,256" "16,922" "17,544"
-     [3,] "16,157" "15,954" " 15,95" "16,416" "16,625" "16,767" "  16,9" "16,827" "17,343" "17,473"
-     [4,] "15,649" "15,878" "  16,4" " 16,31" "16,388" " 16,85" " 16,82" "17,147" "16,865" "17,577"
-     [5,] "16,234" "16,476" "16,166" "16,539" "16,704" "16,377" "17,046" "16,869" " 17,43" "17,716"
-     [6,] "16,033" "15,897" "16,357" "16,613" "16,604" "16,963" "16,876" "16,997" "17,602" " 17,18"
-     [7,] "15,865" "16,161" "16,518" "16,701" "16,467" "16,613" "17,265" "17,322" "17,083" "17,073"
-     [8,] " 15,92" "16,048" "16,006" "16,356" "17,025" "16,973" "16,619" " 16,99" "16,763" " 17,48"
-     [9,] "16,087" "16,346" "16,361" "15,921" "16,616" "16,816" "16,859" "17,245" "17,255" "17,467"
-    [10,] "15,619" "16,143" "16,396" "16,637" "16,761" "16,867" "16,887" "16,774" "17,035" "16,965"
+     [1,] " 15,86" "16,316" "16,455" "16,211" "16,454" "16,426" "17,172" "17,397" "17,182" "17,029"
+     [2,] "16,294" "  16,4" "16,575" "16,545" "16,902" "16,805" "17,032" "16,913" "17,235" "17,173"
+     [3,] "15,971" "16,184" "16,035" "16,865" "16,288" "16,725" "16,917" "16,976" "16,997" "17,393"
+     [4,] "16,233" "16,065" "16,237" "16,607" "16,708" "16,774" "17,166" "17,028" "16,911" " 17,77"
+     [5,] "15,909" " 16,19" "15,953" "16,169" "16,603" "17,022" "16,757" "17,125" " 17,18" "17,614"
+     [6,] "16,113" "15,989" "16,214" "16,622" "16,782" "16,756" "16,942" "17,282" " 17,02" "17,135"
+     [7,] "16,123" "16,419" "16,193" "  16,4" "16,736" "16,907" "16,815" " 16,91" "17,352" " 17,36"
+     [8,] "16,153" "16,419" " 16,29" " 16,41" " 16,66" "16,952" "16,716" "16,713" "17,026" "17,202"
+     [9,] "16,324" "16,568" "16,293" "16,183" "16,515" "16,704" " 17,16" "17,016" "17,227" "16,879"
+    [10,] "15,801" "16,387" "16,147" "16,036" "16,874" "16,634" "16,404" "17,267" "17,059" "16,922"
     ******* End Show (trajectories) ******* 
     
 
@@ -744,6 +744,14 @@ check to see if either times or matrix are nil, if either one of them is nil, th
 an exception and interrupt the creation of the object.  We also create a method validate that is
 called from our initialize method.
 
+Method validate has some interesting features about the integration of SciCom and R.  First, 
+observe that instead of using @times.length.gz and @matrix.ncol.gz to get the length and number of
+columns of variables 'times' and 'matrix' we actually compared (@times.length != @matrix.ncol). 
+In this case, the actual R operator '!=' is being used.  This operator works on vectors and 
+matrices and returns a logical vector with TRUE or FALSE.  In order to convert the logical vector,
+with one element, to a logical value in Ruby we use method 'gt' (get truth).
+
+
 
     class Trajectories
     
@@ -767,7 +775,7 @@ called from our initialize method.
         # validate the input, to make sure that size of @times and the number of columns in
         # @matrix are the same
         puts ("~~~ Trajectories: inspector ~~~ ")
-        #raise "[Trajectories: validation] the number of temporal measurements does not correspond with the number of columns in the matrix" if (@times&.length != @matrix&.ncol.gz)
+        raise "[Trajectories: validation] the number of temporal measurements does not correspond with the number of columns in the matrix" if (@times.length != @matrix.ncol).gt
         
       end
     
@@ -789,6 +797,20 @@ Another example:
     Neither times nor matrix can be an empty object
     
 
+Let's see now that the implementation is correct and that it does not raise an error on valid 
+input:
+
+
+    > ok = Trajectories.new(times: R.c(1, 2), matrix: R.matrix((1..2), ncol: 2))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2
+    * Traj (limited to a matrix 10x10) = 
+    [1] "1" "2"
+    ******* End Show (trajectories) ******* 
+    
+
 The 'initialize' method is called ONLY during the initial creation of the object. If any instance
 variable is later modified, no control is done. At this moment though, there is no way to change
 the value of any of our instance variables.
@@ -797,6 +819,126 @@ the value of any of our instance variables.
     > error.times = R.c(1, 2, 3)
     
     undefined method `times=' for nil:NilClass
+    
+
+The Trajectories class works for R objects and not for Ruby objects and thus expects as input R
+objects.  Passing R objects in all examples has being the oblication of the programmer.  SciCom,
+however, can translate Ruby objects to R objects and does so for parameter passing.  Here we do
+an explicit convertion of Ruby object to R in class Trajectories by calling R.convert for our
+input parameters
+
+
+    class Trajectories
+    
+      def initialize(times: nil, matrix: nil)
+        @times = R.convert(times)
+        @matrix = R.convert(matrix)
+    
+        # call method validate to validate our imput
+        validate
+    
+        # show the object just created
+        show
+        
+      end
+    
+      def validate
+    
+        # Let's first check that we do not have an empty object
+        raise "Neither times nor matrix can be an empty object" if (@times.nil? || @matrix.nil?)
+        
+        # validate the input, to make sure that size of @times and the number of columns in
+        # @matrix are the same
+        puts ("~~~ Trajectories: inspector ~~~ ")
+        raise "[Trajectories: validation] the number of temporal measurements #{@times.length.gz} does not correspond with the number of columns in the matrix #{@matrix.ncol.gz}" if (@times.length.gz != @matrix.ncol.gz)
+        
+      end
+    
+    end
+    
+And now let's create a new Trajectories, but we will now pass a Ruby range for times:
+
+
+    > ok = Trajectories.new(times: (1..2), matrix: R.matrix((1..2), ncol: 2))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2
+    * Traj (limited to a matrix 10x10) = 
+    [1] "1" "2"
+    ******* End Show (trajectories) ******* 
+    
+
+Perfect! This works fine.  Let's do another example... SciCom integrates with another Ruby
+Gem called MDArray.  MDArray provides multi-dimensional arrays for Ruby similar to what is
+find in NumPy.  It is beyond the scope of this paper to explain MDArray and the interested
+reader is directed to MDArray wiki pages: https://github.com/rbotafogo/mdarray/wiki.
+
+
+    > ok = Trajectories.new(times: (1..2), matrix: MDArray.double([2, 2], [1, 2, 3, 4]))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2
+    * Traj (limited to a matrix 10x10) = 
+         [,1] [,2]
+    [1,] "1"  "2" 
+    [2,] "3"  "4" 
+    ******* End Show (trajectories) ******* 
+    
+
+We will now create a multi-dimensional array with the help of MDArray. We could think of this
+multi-dimensional array as having BMI data for multiple patients.  In this example, we have then
+data for two patients:
+
+
+    multi_array = MDArray.fromfunction("double", [2, 3, 4]) { |x, y, z| x + y + z }
+    
+    > multi_array.print
+    
+    [[[0.00 1.00 2.00 3.00]
+      [1.00 2.00 3.00 4.00]
+      [2.00 3.00 4.00 5.00]]
+    
+     [[1.00 2.00 3.00 4.00]
+      [2.00 3.00 4.00 5.00]
+      [3.00 4.00 5.00 6.00]]]
+    
+    
+
+But for our Trajectories class, we need data for only one patient at the time, so we cannot 
+give this MDArray to Trajectories.  MDArray allow us to get data slices efficiently, that is,
+it will not do a data copy, just manipulate indexes so that only a 'view' of the data is made
+available.  So, let's make a Trajectories with data from our first patient:
+
+
+    > ok1 = Trajectories.new(times: (1..4), matrix: multi_array.slice(0, 0))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2 3 4
+    * Traj (limited to a matrix 10x10) = 
+         [,1] [,2] [,3] [,4]
+    [1,] "0"  "1"  "2"  "3" 
+    [2,] "1"  "2"  "3"  "4" 
+    [3,] "2"  "3"  "4"  "5" 
+    ******* End Show (trajectories) ******* 
+    
+
+And now let's create a Trajectories for our second patient: 
+
+
+    > ok2 = Trajectories.new(times: (1..4), matrix: multi_array.slice(0, 1))
+    
+    ~~~ Trajectories: inspector ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 2 3 4
+    * Traj (limited to a matrix 10x10) = 
+         [,1] [,2] [,3] [,4]
+    [1,] "1"  "2"  "3"  "4" 
+    [2,] "2"  "3"  "4"  "5" 
+    [3,] "3"  "4"  "5"  "6" 
+    ******* End Show (trajectories) ******* 
     
 
 ### The Initializator
@@ -890,12 +1032,7 @@ Trajectories or one in which the sizes are wrong:
     > error = Trajectories.new(times: R.c(1, 2, 48), matrix: R.matrix((1..8), nrow: 2))
     
     ~~~ Trajectories: inspector ~~~ 
-    ~~~ Trajectories: initializator ~~~ 
-    *** Class Trajectories, method Show *** 
-    times = [1]  1  2 48
-    * Traj (limited to a matrix 10x10) = 
-    "subscript out of bounds: "
-    private method `format' called for nil:NilClass
+    [Trajectories: validation] the number of temporal measurements 3 does not correspond with the number of columns in the matrix 4
     
 
 A constructor does not necessarily take the instance variable of the object as argument. For
@@ -1064,5 +1201,466 @@ variable was provided. If it is not provided, then we will use matrix columns to
 
 ## Accessors
 
+Accessors are methods for getting and setting the value of instance variables.  
+
+
+### Get
+
+Getters are methods for getting the value of an instance variable.  We have being using getters
+since the beginning of this document, without explicitly saying so.  When defining attr_reader 
+:times and attr_reader :matrix, we have actually defined two getter methods for reading the values
+of variables times and matrix respectively.  We can however define getters expicity:
+
+
+    
+    class TrajectoriesBis
+    
+      def initialize(times: times, matrix: matrix)
+        @times = times
+        @matrix = matrix
+      end
+      
+      def times
+        @times
+      end
+    
+      def matrix
+        @matrix
+      end
+      
+    end
+    
+    traj = TrajectoriesBis.new(times: 1, matrix: 2)
+    
+    
+    > puts traj.times
+    
+    1
+    
+
+    > puts traj.matrix
+    
+    2
+    
+
+It is also possible to define more sophisticated  getters. For example one can
+regularly need the BMI at inclusion.  In R, one would index a matrix as matrix[,1].  In Ruby,
+it is a syntax error to have a ',' just after the '['.  In this case we need to add 'nil' as
+in matrix[nil, 1]:
+
+
+    class Trajectories
+    
+      def get_traj_inclusion
+        @matrix[nil, 1]
+      end
+      
+    end
+    
+    > trajCochin.get_traj_inclusion.pp
+    
+    [1]   15   16 15,2 15,7
+    
+
+### Set
+
+A setter is a method that assigns a value to a variable.  As with getters, Ruby also provides an
+easy way to write setters and allow you to also write them explicitly.  Let's first use the 
+simple way:
+
+
+    class TrajectoriesBis
+    
+      attr_writer :times
+      attr_writer :matrix
+      
+    end
+    
+    traj = TrajectoriesBis.new
+    traj.times = R.c(1, 2)
+    traj.matrix = R.matrix((1..2), ncol: 2)
+    
+    > traj.matrix.pp
+    
+         [,1] [,2]
+    [1,]    1    2
+    
+
+Note that now we can use '=' to assign a value to both variables times and matrix. Without 
+setters, changing the value of variables times and matrix was not possible.  Our class, up
+to this point was protected from any changes to those variables.  If we need to allow changes
+to those variable, then setters are needed.  In this case, the simple setter as shown above is
+not ideal, since it would allow changes that break the restriction that variable times has to
+have the same length as the number of columns of matrix.  In order to do the verification we
+need to implement a more sophisticated setter.  In the example bellow, we add the 'times=' setter
+that receives as input one argument.  First we convert the given argument to an R object, then
+check to see that the length of times is the same as the number of columns and if everything is
+fine, then we set the value of instance variable times:
+
+
+    class Trajectories
+    
+      def times=(times)
+        times = R.convert(times)
+        raise "[Trajectories: validation] the number of temporal measurements #{times.length.gz} does not correspond with the number of columns in the matrix #{@matrix.ncol.gz}" if (times.length.gz != @matrix.ncol.gz)
+        @times = times
+      end
+      
+    end
+    
+    > trajCochin.times = (1..5)
+    
+    [Trajectories: validation] the number of temporal measurements 5 does not correspond with the number of columns in the matrix 4
+    
+
+We now set the value approprietaly and will not get any errors:
+
+
+    > trajCochin.times = R.c(1, 5, 6, 8)
+    
+    
+
+### The Operator '['
+
+It is also possible to define getters by using the operator '['.  This operator is not usually
+used for returning instance variables and it is preferrable to use the methods we've used above;
+however, for completeness with SS4 we are showing how to define this here.  Operator '[' is 
+better left to be used for array/matrix indices. 
+
+
+    
+    class Trajectories
+    
+      def [](var_name)
+        
+        case var_name
+        when "times"
+          @times
+        when "matrix"
+          @matrix
+        else
+          raise "Unknown instance variable"
+        end
+        
+      end
+      
+    end
+    
+    
+    > trajCochin["times"].pp
+    
+    [1] 1 5 6 8
+    
+
+Similarly, we could use operator '[]=' to assin a value to times and matrix.  We will not do this
+here as we think that the other options are better and the interested user can easily find help,
+if needed to implement such method.
+
+
+## To Go Further
+
+This section will introduce advance features of Object Oriented programming such as Inheritance 
+and Modules and will also show some aspects of S4 that do not apply to Ruby.
+
+
+### Methods Using Serveral Arguments
+
+In Ruby, methods can have as many arguments as needed and those methods are defined the way we
+have already seen in many of the examples above.  The example in SS4 presents a method that prints
+different output if its input is numeric, character has both.  Let's write a class in Ruby that
+does the same for Numeric and String.  In Ruby we do not define global functions, we always define
+methods inside classes or modules (as we will see later).  Also, Ruby is not typed, so methods are
+not called depending on their types as in SS4 examples.  Bellow, method test will be called with
+one paramenter.  At the time of calling we do not know the type of the argument, the method can
+then check is the received argument is a Numeric or a String and at this time, decide what should
+be printed. 
+
+
+    class Test
+    
+      def test(input)
+    
+        case input
+        when Numeric
+          puts "The input is numeric: #{input}"
+        when String
+          puts "The input is a string: #{input}"
+        else
+          puts "The input is neither a number nor a string"
+        end
+        
+      end
+      
+    end
+    
+    t = Test.new
+    
+    
+    > puts t.test(5)
+    
+    The input is numeric: 5
+    
+    
+
+    > puts t.test("Hello")
+    
+    The input is a string: Hello
+    
+    
+
+Ruby has ways of dealing with multiple arguments, missing arguments, undefined number of arguments,
+named arguments, unnamed arguments, etc.  This is beyond the scope of this document and we 
+suggest the interested reader to go to the many resources about Ruby that can easily be found 
+on the web.
+
+We will now create a new class 'Partition' that we will use later in this document.  This class will
+have only the basic methods needed for the examples to work.
+
+
+    class Partition
+    
+      attr_reader :nb_groups
+      attr_reader :part
+    
+      def initialize(nb_groups, part)
+        @nb_groups = nb_groups
+        @part = part
+      end
+      
+    end
+    
+    partCochin = Partition.new(2, R.c("A","B","A","B").factor)
+    partStAnne = Partition.new(2, R.c("A","B").rep(R.c(50,30)).factor)
+    
+    
+    > partCochin.part.pp
+    
+    [1] A B A B
+    Levels: A B
+    
+
+    > partStAnne.part.pp
+    
+    [1] A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A
+    [39] A A A A A A A A A A A A B B B B B B B B B B B B B B B B B B B B B B B B B B
+    [77] B B B B
+    Levels: A B
+    
+
+We will suppose that part is always composed of capital letters going from A to
+LETTERS[nb_groups].
+
+
+### Inheritance
+
+Ruby being a powerful Object Oriented language has the concept of Inheritance, but it does not 
+allow for multiple inheritance.  Multiple inheritance has many drawbacks and Ruby just does not
+support it.  However, Ruby has other concepts that make up for the lack or multiple inheritance as
+we will see in the following examples.
+
+So, let's go back to SS4 examples.  We want now to define a class called TrajPartitioned that 
+inherits from class Trajectories.  When a class has a parent, all methods available for the 
+parent are also available to the child.
+
+
+    class TrajPartitioned < Trajectories
+    
+      attr_reader :list_partitions
+    
+    end
+    
+Thats all there is to it!  We've just created a class TrajPartitioned that inherits all methods
+from class Trajectories and at this point does nothing different from Trajectories, but adds a 
+new instance variable: list_partitions.
+
+Creating TrajPartitioned without arguments will generate an error, since a Trajectories requires 
+both times and matrix to be non null.
+
+
+    > tdPitie = TrajPartitioned.new
+    
+    Neither times nor matrix can be an empty object
+    
+
+Let's try to create a TrajPartitioned, but passing to it two partitions.  For that, let's first
+create a new Partition:
+
+
+    partCochin2 = Partition.new(3, R.c("A", "C", "C", "B").factor)
+    
+And now let's create the TrajPartitioned:
+
+
+    > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
+                                   list_partitions: R.list(partCochin,partCochin2))
+    
+    Unknown parameter type for R: #<Partition:0x1abb6ca>
+    
+
+This didn't work giving us an error saying that <Partition...> is an unknown parameter for R. Hummm??
+R function 'list' expects R objects, and in this case, partCochin and partCochin2 are Ruby classes,
+so trying to apply function list to then does not work.  Clearly, we will have to work in the realm
+of Ruby to keep the list of partitions.  This is not a problem as Ruby has data strucutres to 
+maintain a list of objects, the Array.  Let's then try another solution:
+
+
+    > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
+                                   list_partitions: [partCochin, partCochin2])
+    
+    unknown keyword: list_partitions
+    
+
+We now get a second error: 'unknown keyword: list_partitions'.  Class TrajPartitioned inherits
+from class Trajectories and class Trajectories has an initialize function that requires two 
+parameters, times and matrix; list_partitions is not a parameter for initialize and is thus 
+unknown.  In order to fix this problem we need to create an initialize method for class 
+TrajPartitioned.
+
+
+### The 'super' Keyword
+
+R has a method called 'callNextMethod' for control flow between inherited classes.  In Ruby, we 
+have a model that is a bit different.  When a method is called on a subclass, if this method is
+not found it will be searched in the parent class and it will go up the hierarchy of classes until
+it is found or an error is issued.  If we want the parent method to be called we can call 'super':
+
+
+    class TrajPartitioned
+      
+      def initialize(times: times, matrix: matrix, list_partitions: list_partitions)
+        super(times: times, matrix: matrix)
+        @list_partitions = list_partitions
+      end
+      
+    end
+    
+Let's try our example again:
+
+
+    > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
+                                   list_partitions: [partCochin, partCochin2])
+    
+    ~~~ Trajectories: inspector ~~~ 
+    ~~~ Trajectories: initializator ~~~ 
+    *** Class Trajectories, method Show *** 
+    times = [1] 1 3 4 5
+    * Traj (limited to a matrix 10x10) = 
+       T1     T3     T4     T5    
+    I1 "  15" "15,1" "15,2" "15,2"
+    I2 "  16" "15,9" "  16" "16,4"
+    I3 "15,2" "  NA" "15,3" "15,3"
+    I4 "15,7" "15,6" "15,8" "  16"
+    ******* End Show (trajectories) ******* 
+    
+
+Now tdCochin is created correctly; however, the 'show' method only shows information about 
+times and matrix, there is nothing about our new list_partitions variable.  This is so, since
+there is no method 'show' in TrajPartitioned, so method 'show' from Trajectories is executed.
+
+So, let's start by writing a 'print' method, that will print all the information we have in 
+TrajPartitioned.  The flow of control for this method is: Ruby see a call to 'print', so it checks
+to see if 'print' is a method for TrajPartitioned.  Since we have just defined this method, Ruby
+finds it and executes it.  The first command in print is a call to 'super', which will call the 
+parent 'print' method, that print information for 'times' and 'matrix'.  When the parent 'print' 
+finishes control continues after the 'super' call, printing the number of available partitions. 
+
+
+    class TrajPartitioned
+    
+      def print
+        super
+        puts ("the object also contains #{@list_partitions.length} partition")
+        puts ("***** Fine of print (TrajPartitioned) *****")
+      end
+      
+    end
+    
+    > tdCochin.print
+    
+    *** Class Trajectories, method Print *** 
+    times = [1] 1 3 4 5
+    traj =
+         T1   T3   T4   T5
+    I1   15 15,1 15,2 15,2
+    I2   16 15,9   16 16,4
+    I3 15,2   NA 15,3 15,3
+    I4 15,7 15,6 15,8   16
+    ******* End Print (trajectories) ******* 
+    the object also contains 2 partition
+    ***** Fine of print (TrajPartitioned) *****
+    
+
+Notice that this model is much cleaner than 'callNextMethod' and is not subject to any of the 
+difficulties presented in SS4 and there is no need for the keywords “is”, “as” and “as<-”, although
+Ruby provides methods to check the class of an object its hierarchy, etc. when needed.
+
+In Ruby there is no similar method as "setIs" and it is not possible to convert one class into 
+another, but there are other ways of getting the necessary results.  Let's then implement a 
+method that returns the partition with the least number of groups.  First, as usual, the R code
+with 'setIs':
+
+
+    > setIs(
+    + class1="TrajPartitioned",
+    + class2="Partition",
+    + coerce=function(from,to){
+    + numberGroups <- sapply(tdCochin@listPartitions,getNbGroups)
+    + Smallest <- which.min(-numberGroups)
+    + to<-new("Partition")
+    + to@nbGroups <- getNbGroups(from@listPartitions[[Smallest]])
+    + to@part <- getPart(from@listPartitions[[Smallest]])
+    + return(to)
+    + }
+    + )
+    
+And now the Ruby code.  Here we are getting deeper into Ruby and it is becoming harder for a
+pure R developer to understand the code.  We will describe it in more detail:
+
+* We define a method called 'to_part' that has one argument 'which'.  By default 'which' is 
+':min', the name of the minimum method.  This means that if no argument is given to to_part it
+will assume the which = :min;
+* @list_partition is a Ruby array.  Method map is similar to method sapply in R, it applies a
+'block' to every element of the array, returning an array.  Describing blocks is beyond the 
+scope of this document, but we can think of it as if it were a function.  
+The block is in '{}' and has one argument named 'part'.  Thus, map goes through all elements 
+of the array, and gets the nb_groups of the element and returns them into the number_groups array.
+* number_groups is and array and doing number_groups.min returns
+the minimum value in number_groups and number_groups.max the maximum.  We can call a method on an
+object by 'sending' the method name to the object, so, number_groups.send(:min) is equivalent to
+number_groups.min;
+* Method 'index' for array, returns the index of a given element. So, number_groups(3) would return
+the index of the element '3'.  Then number_groups.index(number_groups.min) returns the index of
+the minimum element in the array.  This is the equivalent of R which.min(number_groups);
+* Finally, number_groups.index(number_groups.send(which)), will return the index of the element we
+ask for, be it :min or :max.  Note that if we pass another value, this would be an error.
+
+
+    class TrajPartitioned
+    
+      def to_part(which = :min)
+        number_groups = @list_partitions.map { |part| part.nb_groups }
+        selected = number_groups.index(number_groups.send(which))
+        return @list_partitions[selected]
+      end
+      
+    end
+    
+To get the partition whith the minimum number of elements:
+
+
+    > tdCochin.to_part.part.pp
+    
+    [1] A B A B
+    Levels: A B
+    
+
+To get the partition whith the maximum number of elements:
+
+
+    > tdCochin.to_part(:max).part.pp
+    
+    [1] A C C B
+    Levels: A B C
+    
 
 
