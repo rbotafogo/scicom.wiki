@@ -106,7 +106,7 @@ only print the class name of the object and not it contents as in R.
 
     > puts traj
     
-    #<Trajectories:0x13faa70>
+    #<Trajectories:0x386958>
     
 
 To see the contents of an object, one needs to access its components using the '.' operator:
@@ -172,7 +172,7 @@ that everything is fine:
 
     > puts traj.times
     
-    #<Renjin::Vector:0x16924cb>
+    #<Renjin::Vector:0x1f3b992>
     
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
@@ -527,16 +527,16 @@ features of SciCom, some we have already seen, others will be described now:
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] " 15,86" "16,316" "16,455" "16,211" "16,454" "16,426" "17,172" "17,397" "17,182" "17,029"
-     [2,] "16,294" "  16,4" "16,575" "16,545" "16,902" "16,805" "17,032" "16,913" "17,235" "17,173"
-     [3,] "15,971" "16,184" "16,035" "16,865" "16,288" "16,725" "16,917" "16,976" "16,997" "17,393"
-     [4,] "16,233" "16,065" "16,237" "16,607" "16,708" "16,774" "17,166" "17,028" "16,911" " 17,77"
-     [5,] "15,909" " 16,19" "15,953" "16,169" "16,603" "17,022" "16,757" "17,125" " 17,18" "17,614"
-     [6,] "16,113" "15,989" "16,214" "16,622" "16,782" "16,756" "16,942" "17,282" " 17,02" "17,135"
-     [7,] "16,123" "16,419" "16,193" "  16,4" "16,736" "16,907" "16,815" " 16,91" "17,352" " 17,36"
-     [8,] "16,153" "16,419" " 16,29" " 16,41" " 16,66" "16,952" "16,716" "16,713" "17,026" "17,202"
-     [9,] "16,324" "16,568" "16,293" "16,183" "16,515" "16,704" " 17,16" "17,016" "17,227" "16,879"
-    [10,] "15,801" "16,387" "16,147" "16,036" "16,874" "16,634" "16,404" "17,267" "17,059" "16,922"
+     [1,] " 15,92" "16,129" " 16,62" "16,515" "16,329" "16,808" "16,845" " 16,94" "17,482" "17,363"
+     [2,] "16,222" "16,305" "16,041" "16,151" "16,839" "16,432" " 16,98" "17,088" "17,353" "17,446"
+     [3,] "15,784" "16,108" "16,126" "  16,2" "16,458" "16,788" "17,154" "16,995" "16,857" "17,343"
+     [4,] "15,956" "16,231" "16,359" "16,483" "16,711" "16,982" "17,234" "16,747" "17,151" "17,183"
+     [5,] "15,877" "16,028" "16,517" "16,377" "16,417" "16,815" "16,987" "17,075" "17,145" "17,432"
+     [6,] "16,173" "16,093" "16,077" "16,314" " 16,63" "16,718" "17,198" "16,646" "17,787" "17,154"
+     [7,] "16,151" "15,984" "16,271" "  16,7" "16,779" " 16,77" "17,083" "16,841" "17,521" "17,366"
+     [8,] " 15,77" "16,154" "15,986" "16,784" "16,291" "16,625" "17,331" "17,217" "16,996" "17,168"
+     [9,] "16,203" "16,009" "16,381" "16,496" "17,061" "16,961" " 16,79" "17,055" "16,754" "17,249"
+    [10,] "16,284" "16,163" "16,122" "16,241" "16,653" "16,486" "16,607" " 17,04" "17,166" "17,634"
     ******* End Show (trajectories) ******* 
     
 
@@ -1494,7 +1494,7 @@ And now let's create the TrajPartitioned:
     > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
                                    list_partitions: R.list(partCochin,partCochin2))
     
-    Unknown parameter type for R: #<Partition:0x1abb6ca>
+    Unknown parameter type for R: #<Partition:0x196b249>
     
 
 This didn't work giving us an error saying that <Partition...> is an unknown parameter for R. Hummm??
@@ -1662,5 +1662,186 @@ To get the partition whith the maximum number of elements:
     [1] A C C B
     Levels: A B C
     
+
+## Conclusions
+
+This ends SS4 paper.  We believe we have shown that R S4 can be substituted by SciCom and
+Ruby classes and that SciCom makes an easy transition from R developers to Ruby.  Ruby is
+a very flexible and powerful language and has many interesting libraries, where Rails is
+maybe one of the best known, but there are thousands of others.  For those interested in
+getting deeper into Ruby's libraries, we suggest they look at:
+
+* https://github.com/markets/awesome-ruby
+* http://bestgems.org/
+
+For those interested in Ruby and science, we recommend:
+
+* http://sciruby.com/
+
+
+
+## ET Phone Home
+
+On this paper we have focused on accessing R functions from Ruby and have shown how to 
+integrate Ruby with R from the point of view of a Ruby developer, i.e, we have developed 
+in Ruby and have made calls to R functions very transparently.  Although this is quite
+powerful, sometimes this still lacks some power.  In this section we will see how we can
+integrate R with Ruby (through SciCom) from the point of view of the R developer, i.e.,
+we will allow R scripts to have access to Ruby classes and methods.
+
+We did not explicitly show and did not call upon the readers attention, but whenever
+an R function was called we either passed to it basic type objects (numeric, string, 
+boolean), Ruby arrays and MDArrays.  Let's try now to pass a Ruby class to R:
+
+
+    R.part = Partition.new(3, R.c("A", "C", "C", "B").factor)
+    
+    > R.part.pp
+    
+    
+
+Calling method 'pp' on this object does not print anything, as this is a completely strange
+object in the R planet.  So, let's try to see what type of object this is:
+
+
+    > R.part.typeof.pp
+    
+    [1] "externalptr"
+    
+
+We get 'externalptr' as type.  So we can send the Ruby class to the R planet, but there is
+nothing we can do with it there.  It is just an 'externalptr'. But we have learned elsewhere
+that if we want to send an astronaut from a planet to another, a good way of doing it is by
+creating an 'avatar'!  An 'avatar' is remotely controled by it's owner, but it acts almost as
+if it were a native being of the other planet. 
+
+SciCom provides a way of creating an 'avatar' from any Ruby class and send it to R land. We
+will now show how this is done and how our 'avatar' calls home to get things done.  Method
+'rpack' creates the avatar.  We will start with a simple example, creating an 'avatar' from
+a Ruby array:
+
+
+    # create an array of data in Ruby
+    array = [1, 2, 3]
+    
+    # Pack the array and assign it to an R variable.  Remember that ruby__array, becomes
+    # ruby.array inside the R script
+    R.ruby__array = R.rpack(array)
+    
+Now, we have in 'ruby.array' an 'avatar' of array.  In order for our 'avatar' to call 
+back home, it uses method 'run':
+
+
+    # note that this calls Ruby method 'length' on the array and not R length function.
+    R.eval("val <- ruby.array$run('length')")
+    
+    > R.eval("print(val)")
+    
+    [1] 3
+    
+
+Let's use a more interesting array method '<<'.  This method adds elements to the
+end of the array.  This method takes one argument, the element to be added at the end of
+the array.  Thus we call function run passing two arguments, the '<<' method as first
+argument and the element to add as second argument.  
+
+
+    R.eval(<<-EOT)
+      ruby.array$run('<<', 4)
+      ruby.array$run('<<', 5)
+    EOT
+    
+Let's now print the content of the array.  For that, we use another Ruby method: 'to_s'.  This
+method generates a string with a representation of an object.  In the case of an array, it
+will show the array's content:
+
+
+    > R.eval("print(ruby.array$run('to_s'))")
+    
+    [1] "[1, 2, 3, 4.0, 5.0]"
+    
+
+One important aspect of interfacing R and Ruby is that both world interact with the same data.
+There is no data copying between the two worlds, so, effectively whatever happens to the 
+'avatar' will also happen to the 'real' object.  Let's take a look at that.  First, we will
+go back to the Ruby world and see our array:
+
+
+    > puts array
+    
+    1
+    2
+    3
+    4.0
+    5.0
+    
+
+Now, let's change a value of our array in Ruby:
+
+
+    array[0] = "new element"
+    
+And let's take a look at our 'ruby.array' in R:
+
+
+    > R.eval("print(ruby.array$run('to_s'))")
+    
+    [1] "[\"new element\", 2, 3, 4.0, 5.0]"
+    
+
+As you can see, 'ruby.array' is still the same Ruby object.
+
+Avatars maintain some properties of their original world.  Although the concept of method
+chaninning is foreign to R, chainning can be used with imported objects from Ruby. Method
+chainning occurs when the result of a applying a method on an object returns an object (usually
+the same object) in which another method can be applied.  In the example bellow, method '<<'
+will be applied multiple times for ruby.array
+
+
+    R.eval(<<-EOT)
+      ruby.array$run('<<', 6)$run('<<', 7)$run('<<', 8)$run('<<', 9)
+    EOT
+    
+    > R.eval("print(ruby.array$run('to_s'))")
+    
+    [1] "[\"new element\", 2, 3, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]"
+    
+
+We can also acess any array element inside the R script, but note that we have
+to use Ruby indexing, i.e., the first element of the array is index 0:
+
+
+    > R.eval("print(ruby.array$run('[]', 2))")
+    
+    [1] 3
+    
+
+    > R.eval("print(ruby.array$run('[]', 5))")
+    
+    [1] 6
+    
+
+Now that we have seen how to "call back" home and integrate Ruby classes with R, let's go
+back to our TrajPartitioned methtod to_part, and create a to_part2 method that will use
+R 'sapply' function:
+
+
+    class TrajPartitioned
+    
+      def to_part2
+        R.pack = R.rpack(@list_partitions, scope: :internal)
+        number_groups = R.eval("sapply(pack, function(x) x$run('nb_groups'))")
+        @list_partitions[number_groups.which__min.gz]
+      end
+      
+    end
+    
+    > tdCochin.to_part2.part.pp
+    
+    [1] A C C B
+    Levels: A B C
+    
+
+
 
 
