@@ -24,15 +24,15 @@ libraries or to provide some form of communication between separate processes. T
 interfaces are often the source of much agony because they place very specific demands on the 
 environment in which they run.
 
-We frenquently see on the web people asking: "which is better for data analysis: R or Python?" In
-This article we also have the objetive to try to answer this question.  As you will see, our 
+We frequently see on the web people asking: "which is better for data analysis: R or Python?" In
+This article we also have the objective to try to answer this question.  As you will see, our 
 point is: "when in doubt about R or Python, use SciCom!"
 
 
 
 #### Limitations
 
-Unfortunately, SciCom has three main limitations, and although we think that "use Scicom!" is a 
+Unfortunately, SciCom has three main limitations, and although we think that "use SciCom!" is a 
 good catch phrase, at this point we don't see SciCom as being able to substitute R.  The three
 limitations are:
 
@@ -55,11 +55,11 @@ goal is to make integration of Ruby and R as seamless as possible, and as will b
 document, R functions look like class methods on an Ruby R class.  The frontier between Ruby 
 and R is made as thin and transparent as possible and in some cases data in a Ruby object is
 shared with data in an R object.  In this case, we do not try to make Ruby data immutable and
-sice Renjin expects it to be immutable, it is possible for weird problems to creep into the code.
+since Renjin expects it to be immutable, it is possible for weird problems to creep into the code.
 For instance, MDArray data is shared between Ruby and R and changing an element in MDArray will
 change the R dataframe without copying.  We believe that this can be very helpful in some 
-circunstance, but dangerous in others.  If, by any change, your code start showing strange 
-behaviour and you are sharing data between R and Ruby, make sure that you know whare you are
+circumstance, but dangerous in others.  If, by any change, your code start showing strange 
+behavior and you are sharing data between R and Ruby, make sure that you know what you are
 doing.   
 
 
@@ -97,7 +97,7 @@ document.
 In the example bellow, we create 
 class Trajectories with two instance variables, 'times' and 'matrix'.  We will not go over 
 the details of instance variables in Ruby, but here we created those variables with the 
-keyword 'attr_reader' and a colomn before the variables name:
+keyword 'attr_reader' and a column before the variables name:
 
 
     class Trajectories
@@ -136,7 +136,7 @@ To see the contents of an object, one needs to access its components using the '
 ### Constructor
 
 Since there is no content stored in 'times' nor 'matrix', nil is returned.  In order to add
-a value in the variables, we need to add a contructor the class Trajectories.  In R, a 
+a value in the variables, we need to add a constructor the class Trajectories.  In R, a 
 constructor is build by default, in Ruby, this has to be created by adding a method called
 'initialize'.  In the example bellow, we will create the initializer that accepts two values,
 a 'times' value and a 'matrix' value and they are used to initialize the value of the 
@@ -166,7 +166,7 @@ i.e., R functions are all defined in SciCom in the R namespace.
 
 Since SciCom is Ruby and not R, some syntax adjustments are sometimes necessary.  For instance,
 in R, a range is represented as '(1:4)', in Ruby, the same range is represented as '(1..4)'. 
-When passing arguments to an R funciton in R one uses the '=' sign after the slot name; in R,
+When passing arguments to an R function in R one uses the '=' sign after the slot name; in R,
 one uses the ':' operator after parameter's name as we can see bellow:
 
 
@@ -178,9 +178,9 @@ one uses the ':' operator after parameter's name as we can see bellow:
     
 ### Access to Instance Variables (to reach a slot)
 
-In order to access data in an instace variable the operator '.' is used.  In R, a similar
-result is obtained by use of the '@' operator, but SS4 does not recomend its use.  In SciCom,
-the '.' operator is the recomended way of accessing an instance variable.
+In order to access data in an instance variable the operator '.' is used.  In R, a similar
+result is obtained by use of the '@' operator, but SS4 does not recommend its use.  In SciCom,
+the '.' operator is the recommended way of accessing an instance variable.
  
 Now that we have created two trajectories, let's try to print its instance variables to see 
 that everything is fine:
@@ -219,7 +219,7 @@ if we were using GNU R.  Let's now take a look at variable 'traj2':
 
 Let's now build the same examples as in SS4:  Three hospitals take part in a 
 study. The Pitié Salpêtriere (which has not yet returned its data file, shame on them!),
-Cochin and Saint-Anne.  We first show the code in R and the the corresponding SciCom:
+Cochin and Saint-Anne.  We first show the code in R and the corresponding SciCom:
 
 
     > trajPitie <- new(Class="Trajectories")
@@ -263,7 +263,7 @@ This same code in SciCom becomes:
                                           nrow: 30, byrow: true)) + R.rnorm(21*80, 0, 0.2)))
     
     
-Let's check that the 'times' and 'matrix' instace variables were correctly set:
+Let's check that the 'times' and 'matrix' instance variables were correctly set:
 
 
     > trajCochin.times.pp
@@ -294,7 +294,7 @@ would just take too much space.  Later we will print just a partial view of the 
 Default values are very useful and quite often used in Ruby programs.  Although SS4 does not
 recommend its use, there are many cases in which default values are useful and make code simpler.
 We have already seen default values in this document, with the default being 'nil'.  This was
-necessary in order to be able to create our constructor and passing it the propoper values.
+necessary in order to be able to create our constructor and passing it the proper values.
 
 In the example bellow, a class TrajectoriesBis is created with default value 1 for times and a 
 matrix with no elements in matrix.
@@ -377,15 +377,15 @@ then leaving it there will not have any serious impact.
 
 When a Trajectories is created with new, and no argument is given, all its instance variables
 will have the default nil value.  Since Ruby has no type information, then there is only one
-type (or actually no type) of nil.  To check if a variable is empty, we check it agains the nil
+type (or actually no type) of nil.  To check if a variable is empty, we check it against the nil
 value.
 
 
 ### To See an Object
 
-Ruby has very strong meta-programming features, in particular, one can use instrospection to 
+Ruby has very strong meta-programming features, in particular, one can use introspection to 
 see methods and instance variables from a given class.  Method 'instance_variables' shows all
-the instace variables of an object:
+the instance variables of an object:
 
 
     > puts traj.instance_variables
@@ -403,7 +403,7 @@ Ruby a different experience than programming in other languages.
 
 Methods are a fundamental feature of object oriented programming. We will now extend our class
 Trajectories to add methods to it.  In SS4, a method 'plot' is added to Trajectories.  At this
-point, Renjin and SciCom do not yet have ploting capabilities, so we will have to skip this 
+point, Renjin and SciCom do not yet have plotting capabilities, so we will have to skip this 
 method and go directly to the implementation of the 'print' method.
 
 Bellow is the R code for method print:
@@ -421,7 +421,7 @@ Bellow is the R code for method print:
     + }
     + )
     
-Now the same code for class Trajectories in Scicom.  In general methods are defined in a class
+Now the same code for class Trajectories in SciCom.  In general methods are defined in a class
 together with all the class definition.  We will first use this approach. Later, we will show
 how to 'reopen' a class to add new methods to it.
 
@@ -543,16 +543,16 @@ features of SciCom, some we have already seen, others will be described now:
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] "15,964" "16,362" "16,356" "16,125" "16,726" "16,626" " 16,84" "17,086" "17,057" " 17,06"
-     [2,] " 16,31" " 16,37" " 16,22" "16,622" "16,763" "16,678" "16,468" "17,213" " 17,37" "17,684"
-     [3,] "16,347" "16,448" "16,315" "16,485" "16,506" "16,556" "17,157" "17,014" "16,917" "17,602"
-     [4,] "15,781" "16,106" "  16,1" "16,114" "16,505" "16,848" "16,838" "17,227" "17,294" "17,304"
-     [5,] "16,152" "16,322" "16,217" " 16,18" "16,772" "  17,1" "16,804" "16,637" " 17,53" "17,205"
-     [6,] "15,817" "16,266" "16,272" "16,436" "16,179" " 16,95" "17,168" "16,971" "17,635" "17,463"
-     [7,] "16,249" "16,225" " 16,37" "16,576" "16,663" "16,897" "16,837" "16,886" " 17,65" "17,942"
-     [8,] "15,956" "16,441" " 16,26" " 16,18" "16,737" " 16,73" "16,639" "17,007" "17,594" "17,656"
-     [9,] "15,705" " 16,28" "16,301" "16,565" "16,745" " 16,65" "16,637" "17,228" "17,401" "17,228"
-    [10,] "16,252" "16,078" "16,193" "16,439" "16,801" "16,958" "16,969" "16,974" "17,436" " 17,58"
+     [1,] "16,538" "16,079" "16,492" "16,599" " 16,79" "16,858" "16,752" "17,037" "17,271" "17,482"
+     [2,] "15,976" "16,169" "16,037" "16,533" "16,593" "16,511" " 16,69" "17,064" "16,858" "17,202"
+     [3,] " 15,84" "16,424" "16,577" "16,749" "16,277" "16,849" "16,703" "17,306" " 17,48" "17,363"
+     [4,] "16,059" "15,956" "16,074" " 16,29" "16,781" "16,903" "16,846" "17,173" "17,258" "17,298"
+     [5,] "15,888" "16,093" "16,336" "16,579" "16,749" "17,009" "16,828" "    17" "17,077" "17,556"
+     [6,] "16,037" "16,046" "16,149" "16,615" "16,593" "16,662" "16,893" "16,921" "17,639" "17,108"
+     [7,] "15,724" "16,157" "16,371" "16,062" "16,551" "16,923" "17,135" "17,403" "17,044" "17,415"
+     [8,] "15,743" "16,291" "16,534" "16,894" "16,458" "17,164" "16,847" "16,659" "17,183" "17,489"
+     [9,] "15,986" "16,387" " 16,35" " 16,48" "16,393" "16,986" "16,697" "16,723" "17,029" "17,659"
+    [10,] "16,122" "16,264" " 16,56" "17,077" "16,733" "16,721" "16,694" "16,957" "17,048" "17,672"
     ******* End Show (trajectories) ******* 
     
 
@@ -633,7 +633,7 @@ and then at Ruby's:
     + )
     
 Here we introduce another particular case of SciCom.  R has many methods that have a '.' in 
-there names, such as 'is.na'.  In Ruby, the dot '.' is has a special meaning as it is the way
+their names, such as 'is.na'.  In Ruby, the dot '.' is has a special meaning as it is the way
 we call a method on an object.  Doing 'R.is.na' will not work.  So, in SciCom, R functions that
 have a dot in then will have the dot substituted by '__'.  So, method is.na in SciCom, becomes 
 R.is__na.  In method count_missing we use method chaining and convert the final count to a number.
@@ -728,7 +728,7 @@ In order to implement this validation we will coordinate it in the initialize me
     end
     
     
-Let's first create a Trajectories that validades fine, i.e., the number of elements in @times is
+Let's first create a Trajectories that validates fine, i.e., the number of elements in @times is
 equal to the number of columns of the matrix.  In this case, we will show a message saying that
 validation was done and then print the object.
 
@@ -838,9 +838,9 @@ the value of any of our instance variables.
     
 
 The Trajectories class works for R objects and not for Ruby objects and thus expects as input R
-objects.  Passing R objects in all examples has being the oblication of the programmer.  SciCom,
+objects.  Passing R objects in all examples has being the obligation of the programmer.  SciCom,
 however, can translate Ruby objects to R objects and does so for parameter passing.  Here we do
-an explicit convertion of Ruby object to R in class Trajectories by calling R.convert for our
+an explicit conversion of Ruby object to R in class Trajectories by calling R.convert for our
 input parameters
 
 
@@ -1152,7 +1152,7 @@ week, let's define a regular trajectory without having to define a TrajectoriesB
     > regularTrajectories(nbWeek=3,BMIinit=c(14,15,16))
     
 Notice how method 'regular' is defined as 'self.regular', making it a class method.  The last
-statement of the method definition is actually a call to the Trajectories contructor 'new' passing
+statement of the method definition is actually a call to the Trajectories constructor 'new' passing
 the calculated values for times and matrix.
 
 Notice also how method regular is called, similar to the way new is called by adding it after class
@@ -1225,7 +1225,7 @@ Accessors are methods for getting and setting the value of instance variables.
 Getters are methods for getting the value of an instance variable.  We have being using getters
 since the beginning of this document, without explicitly saying so.  When defining attr_reader 
 :times and attr_reader :matrix, we have actually defined two getter methods for reading the values
-of variables times and matrix respectively.  We can however define getters expicity:
+of variables times and matrix respectively.  We can however define getters explicitly:
 
 
     
@@ -1339,7 +1339,7 @@ We now set the value approprietaly and will not get any errors:
 ### The Operator '['
 
 It is also possible to define getters by using the operator '['.  This operator is not usually
-used for returning instance variables and it is preferrable to use the methods we've used above;
+used for returning instance variables and it is preferable to use the methods we've used above;
 however, for completeness with SS4 we are showing how to define this here.  Operator '[' is 
 better left to be used for array/matrix indices. 
 
@@ -1368,7 +1368,7 @@ better left to be used for array/matrix indices.
     [1] 1 5 6 8
     
 
-Similarly, we could use operator '[]=' to assin a value to times and matrix.  We will not do this
+Similarly, we could use operator '[]=' to assign a value to times and matrix.  We will not do this
 here as we think that the other options are better and the interested user can easily find help,
 if needed to implement such method.
 
@@ -1379,7 +1379,7 @@ This section will introduce advance features of Object Oriented programming such
 and Modules and will also show some aspects of S4 that do not apply to Ruby.
 
 
-### Methods Using Serveral Arguments
+### Methods Using Several Arguments
 
 In Ruby, methods can have as many arguments as needed and those methods are defined the way we
 have already seen in many of the examples above.  The example in SS4 presents a method that prints
@@ -1387,7 +1387,7 @@ different output if its input is numeric, character has both.  Let's write a cla
 does the same for Numeric and String.  In Ruby we do not define global functions, we always define
 methods inside classes or modules (as we will see later).  Also, Ruby is not typed, so methods are
 not called depending on their types as in SS4 examples.  Bellow, method test will be called with
-one paramenter.  At the time of calling we do not know the type of the argument, the method can
+one parameter.  At the time of calling we do not know the type of the argument, the method can
 then check is the received argument is a Numeric or a String and at this time, decide what should
 be printed. 
 
@@ -1808,8 +1808,8 @@ And let's take a look at our 'ruby.array' in R:
 As you can see, 'ruby.array' is still the same Ruby object.
 
 Avatars maintain some properties of their original world.  Although the concept of method
-chaninning is foreign to R, chainning can be used with imported objects from Ruby. Method
-chainning occurs when the result of a applying a method on an object returns an object (usually
+chaning is foreign to R, chaining can be used with imported objects from Ruby. Method
+chaining occurs when the result of a applying a method on an object returns an object (usually
 the same object) in which another method can be applied.  In the example bellow, method '<<'
 will be applied multiple times for ruby.array
 
@@ -1823,7 +1823,7 @@ will be applied multiple times for ruby.array
     [1] "[\"new element\", 2, 3, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]"
     
 
-We can also acess any array element inside the R script, but note that we have
+We can also access any array element inside the R script, but note that we have
 to use Ruby indexing, i.e., the first element of the array is index 0:
 
 
@@ -1889,7 +1889,7 @@ In the following example, we create a String object initialized with "this is a 
 
 In Ruby, many methods are know as 'class methods'.  Class methods are methods that exists on 
 the class and not on an instance of the class.  In the example above, we create an instance
-(object) of type String.  In the following example, we will acess class Marshal: The marshaling 
+(object) of type String.  In the following example, we will access class Marshal: The marshaling 
 library converts collections of Ruby objects into a byte stream, allowing them to be stored 
 outside the currently active script. This data may subsequently be read and the original 
 objects reconstituted.
@@ -1958,6 +1958,3 @@ Java/R/Renjin/Ruby/SciCom the right tool for the job might just be at hand all t
 
 We often see questions on the web about which language to choose between R and Python. Between 
 R and Python, choose SciCom!
-
-
-
