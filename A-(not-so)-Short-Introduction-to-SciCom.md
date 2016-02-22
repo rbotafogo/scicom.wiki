@@ -47,6 +47,22 @@ community.  Without a user community, no free software can survive.  I hope this
 attract some people to this new community.
 
 
+#### A Note of Advice
+
+Renjin's internal representations of vectors are immutable.  This can be very important for 
+large datasets allowing for lazy operations and delaying them to as late as possible.  SciCom's
+goal is to make integration of Ruby and R as seamless as possible, and as will be seen in this
+document, R functions look like class methods on an Ruby R class.  The frontier between Ruby 
+and R is made as thin and transparent as possible and in some cases data in a Ruby object is
+shared with data in an R object.  In this case, we do not try to make Ruby data immutable and
+sice Renjin expects it to be immutable, it is possible for weird problems to creep into the code.
+For instance, MDArray data is shared between Ruby and R and changing an element in MDArray will
+change the R dataframe without copying.  We believe that this can be very helpful in some 
+circunstance, but dangerous in others.  If, by any change, your code start showing strange 
+behaviour and you are sharing data between R and Ruby, make sure that you know whare you are
+doing.   
+
+
 # Bases of Object Programming
 
 In this paper, we will start our discussion from Part II of "The (not so) Short Introduction 
@@ -527,16 +543,16 @@ features of SciCom, some we have already seen, others will be described now:
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] " 15,92" "16,129" " 16,62" "16,515" "16,329" "16,808" "16,845" " 16,94" "17,482" "17,363"
-     [2,] "16,222" "16,305" "16,041" "16,151" "16,839" "16,432" " 16,98" "17,088" "17,353" "17,446"
-     [3,] "15,784" "16,108" "16,126" "  16,2" "16,458" "16,788" "17,154" "16,995" "16,857" "17,343"
-     [4,] "15,956" "16,231" "16,359" "16,483" "16,711" "16,982" "17,234" "16,747" "17,151" "17,183"
-     [5,] "15,877" "16,028" "16,517" "16,377" "16,417" "16,815" "16,987" "17,075" "17,145" "17,432"
-     [6,] "16,173" "16,093" "16,077" "16,314" " 16,63" "16,718" "17,198" "16,646" "17,787" "17,154"
-     [7,] "16,151" "15,984" "16,271" "  16,7" "16,779" " 16,77" "17,083" "16,841" "17,521" "17,366"
-     [8,] " 15,77" "16,154" "15,986" "16,784" "16,291" "16,625" "17,331" "17,217" "16,996" "17,168"
-     [9,] "16,203" "16,009" "16,381" "16,496" "17,061" "16,961" " 16,79" "17,055" "16,754" "17,249"
-    [10,] "16,284" "16,163" "16,122" "16,241" "16,653" "16,486" "16,607" " 17,04" "17,166" "17,634"
+     [1,] "15,964" "16,362" "16,356" "16,125" "16,726" "16,626" " 16,84" "17,086" "17,057" " 17,06"
+     [2,] " 16,31" " 16,37" " 16,22" "16,622" "16,763" "16,678" "16,468" "17,213" " 17,37" "17,684"
+     [3,] "16,347" "16,448" "16,315" "16,485" "16,506" "16,556" "17,157" "17,014" "16,917" "17,602"
+     [4,] "15,781" "16,106" "  16,1" "16,114" "16,505" "16,848" "16,838" "17,227" "17,294" "17,304"
+     [5,] "16,152" "16,322" "16,217" " 16,18" "16,772" "  17,1" "16,804" "16,637" " 17,53" "17,205"
+     [6,] "15,817" "16,266" "16,272" "16,436" "16,179" " 16,95" "17,168" "16,971" "17,635" "17,463"
+     [7,] "16,249" "16,225" " 16,37" "16,576" "16,663" "16,897" "16,837" "16,886" " 17,65" "17,942"
+     [8,] "15,956" "16,441" " 16,26" " 16,18" "16,737" " 16,73" "16,639" "17,007" "17,594" "17,656"
+     [9,] "15,705" " 16,28" "16,301" "16,565" "16,745" " 16,65" "16,637" "17,228" "17,401" "17,228"
+    [10,] "16,252" "16,078" "16,193" "16,439" "16,801" "16,958" "16,969" "16,974" "17,436" " 17,58"
     ******* End Show (trajectories) ******* 
     
 
@@ -1663,7 +1679,7 @@ To get the partition whith the maximum number of elements:
     Levels: A B C
     
 
-## Conclusions
+## Conclusions I
 
 This ends SS4 paper.  We believe we have shown that R S4 can be substituted by SciCom and
 Ruby classes and that SciCom makes an easy transition from R developers to Ruby.  Ruby is
@@ -1842,6 +1858,106 @@ R 'sapply' function:
     Levels: A B C
     
 
+### Creating Ruby Objects from R Scripts
+
+In all the examples given so far on sending Ruby objects to R, the object was created in 
+Ruby and send to R.  In the following examples, all the work will be done inside R 
+scripts without the need to create anything in Ruby. For the R developer, this might be
+the easiest way to begin trying SciCom and start migrating from R to Ruby.
+
+In this first example we will create a Ruby String object inside an R script.  In order
+to create Ruby objects in R, we need to use the Ruby.Ojbect class and use the 'build'
+function.  The 'build' function is the equivalent of the 'new' function in Ruby and 
+receives as first argument the name of the class to be build and as other arguments the
+same arguments from Ruby 'new':
+
+In the following example, we create a String object initialized with "this is a new string":
+
+
+    R.eval(<<-EOT)
+      # This is an actuall R script, which allows the creation and use of Ruby classes
+      # and methods.
+      # Create a string, from class String in Ruby.  Use function build to intanciate a 
+      # new object
+      string <- Ruby.Object$build("String", "this is a new string")
+    EOT
+    
+    > R.eval("print(string)")
+    
+    [1] "this is a new string"
+    
+
+In Ruby, many methods are know as 'class methods'.  Class methods are methods that exists on 
+the class and not on an instance of the class.  In the example above, we create an instance
+(object) of type String.  In the following example, we will acess class Marshal: The marshaling 
+library converts collections of Ruby objects into a byte stream, allowing them to be stored 
+outside the currently active script. This data may subsequently be read and the original 
+objects reconstituted.
+
+
+    # Use function get_class to get a Ruby class
+    R.eval(<<-EOT)
+      Marshal <- Ruby.Object$get_class("Marshal")
+    
+      # Method 'dump' is a Marshal class method as is 'load' 
+      str <- Marshal$run("dump", string)
+      restored <- Marshal$run("load", str)
+    EOT
+    
+    > R.eval("print(restored)")
+    
+    [1] "this is a new string"
+    
+
+### Interfacing Java with Renjin
+
+Renjin allows for easy integration of Java into R scripts, giving the user access to all of 
+Java's libraries and functions.  Although this paper is manly about interfacing R and Ruby,
+we believe that it is also important to see how to interface with Java from an R script. 
+JRuby, the platform on which SciCom depends, also allows easy integration of Java and Ruby;
+however we will not show it here, since this is well documented elsewhere.
+
+
+    R.eval(<<-EOT)
+      import(java.util.HashMap)
+    
+      # create a new instance of the HashMap class:
+      ageMap <- HashMap$new()
+    
+      # call methods on the new instance:
+      ageMap$put("Bob", 33)
+      ageMap$put("Carol", 41)
+    
+      age <- ageMap$get("Carol")
+    
+      # Java primitives and their boxed types
+      # are automatically converted to R vectors:
+      typeof(age)
+    EOT
+    
+    > R.eval("print(ageMap$size())")
+    
+    [1] 2
+    
+
+    > R.eval(<<-EOT)
+      cat("Carol is ", age, " years old.
+    ", sep = "")
+    EOT
+    
+    Carol is 41 years old.
+    
+
+## Conclusions II
+
+The Java Virtual Machine (JVM) is an amazing environment allowing for multiple languages to cohabit 
+and integrate in a very transparent way.  SciCom interfaces R, Ruby and Java and gives the 
+developer access to a gigantic set of libraries from those three worlds.  In
+development circles people usually say: "choose the right tool for the job at hand", with JVM/
+Java/R/Renjin/Ruby/SciCom the right tool for the job might just be at hand all the time.
+
+We often see questions on the web about which language to choose between R and Python. Between 
+R and Python, choose SciCom!
 
 
 
