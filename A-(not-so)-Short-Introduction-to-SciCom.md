@@ -113,7 +113,7 @@ In order to create a new instance of object Trajectories we call method new on t
 we can store the result in a varible (not an instance variable) as bellow:
 
 
-    > traj = Trajectories.new
+    > traj = Trajectories.new    
     
     
 
@@ -121,15 +121,15 @@ We now have in variable 'traj' a Trajectories object.  In Ruby, printing variabl
 only print the class name of the object and not it contents as in R.  
 
 
-    > puts traj
+    > puts traj    
     
-    #<Trajectories:0x17ec23b>
+    #<Trajectories:0x14ff8f8>
     
 
 To see the contents of an object, one needs to access its components using the '.' operator:
 
 
-    > puts traj.times
+    > puts traj.times    
     
     
     
@@ -189,9 +189,9 @@ Now that we have created two trajectories, let's try to print its instance varia
 that everything is fine:
 
 
-    > puts traj.times
+    > puts traj.times    
     
-    #<Renjin::Vector:0x1eae796>
+    #<Renjin::Vector:0x1410c07>
     
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
@@ -199,7 +199,7 @@ actually only show the class name and vector 'times' in SciCom is actually a Ren
 In order to print the content of a SciCom object we use method 'pp' as follows:
 
 
-    > traj.times.pp
+    > traj.times.pp    
     
     [1] 1 2 3 4
     
@@ -208,12 +208,12 @@ We now have the expected value.  Note that the 'times' vector is printed exactly
 if we were using GNU R.  Let's now take a look at variable 'traj2':
 
 
-    > traj2.times.pp
+    > traj2.times.pp    
     
     [1] 1 3
     
 
-    > traj2.matrix.pp
+    > traj2.matrix.pp    
     
          [,1] [,2]
     [1,]    1    3
@@ -272,12 +272,12 @@ This same code in SciCom becomes:
 Let's check that the 'times' and 'matrix' instance variables were correctly set:
 
 
-    > trajCochin.times.pp
+    > trajCochin.times.pp    
     
     [1] 1 3 4 5
     
 
-    > trajCochin.matrix.pp
+    > trajCochin.matrix.pp    
     
          [,1] [,2] [,3] [,4]
     [1,]   15 15,1 15,2 15,2
@@ -286,7 +286,7 @@ Let's check that the 'times' and 'matrix' instance variables were correctly set:
     [4,] 15,7 15,6 15,8   16
     
 
-    > trajStAnne.times.pp
+    > trajStAnne.times.pp    
     
     [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     
@@ -324,7 +324,7 @@ matrix with no elements in matrix.
 Let's take a look at our new class:
 
 
-    > traj_bis.times.pp
+    > traj_bis.times.pp    
     
     undefined method `pp' for 1:Fixnum
     
@@ -360,12 +360,12 @@ information.  In this case, we need to be explicit and use R.i:
     traj_bis = TrajectoriesBis.new
     
 
-    > traj_bis.times.pp
+    > traj_bis.times.pp    
     
     [1] 1
     
 
-    > traj_bis.matrix.pp
+    > traj_bis.matrix.pp    
     
          [,1]
     [1,]    0
@@ -396,7 +396,7 @@ see methods and instance variables from a given class.  Method 'instance_variabl
 the instance variables of an object:
 
 
-    > puts traj.instance_variables
+    > puts traj.instance_variables    
     
     @times
     @matrix
@@ -463,7 +463,7 @@ definition of Trajectories's print we need to write 'Kernel.print'.
     end
     
 
-    > trajCochin.print
+    > trajCochin.print    
     
     *** Class Trajectories, method Print *** 
     times = [1] 1 3 4 5
@@ -541,22 +541,22 @@ features of SciCom, some we have already seen, others will be described now:
     end
     
 
-    > trajStAnne.show
+    > trajStAnne.show    
     
     *** Class Trajectories, method Show *** 
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] "16,307" "16,304" "15,905" "15,829" "16,614" "16,307" "16,783" "17,077" "17,284" "17,646"
-     [2,] "16,181" "16,258" " 16,29" "16,253" "16,377" "16,654" "16,638" "16,678" "16,791" "17,414"
-     [3,] "15,994" "15,928" "16,404" "16,386" "16,688" " 16,73" "16,674" "17,153" "17,118" "17,311"
-     [4,] "15,831" " 16,12" "16,387" "16,706" "16,357" "16,645" "17,118" "16,901" "17,256" "17,299"
-     [5,] " 16,18" "15,781" "16,235" "16,361" "16,687" "16,976" "16,972" "16,923" "17,052" "17,587"
-     [6,] "15,953" "16,383" "16,445" "16,546" "16,905" " 16,98" "16,938" " 16,99" "17,484" "17,359"
-     [7,] " 15,69" "16,299" "15,914" "16,772" " 16,35" "16,879" "16,626" "17,462" "17,091" "17,473"
-     [8,] "16,061" "16,049" "16,383" "16,468" "16,361" "16,967" "17,138" "16,851" "16,877" " 17,98"
-     [9,] "15,864" "16,443" "16,295" "16,743" "16,597" "16,737" "17,007" "17,117" "16,903" "17,413"
-    [10,] " 15,78" "16,163" "16,382" "16,347" "16,605" " 16,78" "16,841" "17,055" "17,095" "17,032"
+     [1,] "15,899" "16,467" "16,118" "16,409" "16,582" " 17,09" "17,006" "17,163" "17,322" "17,318"
+     [2,] "15,936" "16,048" "16,605" "16,719" "16,369" "16,654" "17,111" "17,192" "16,995" "17,434"
+     [3,] "16,367" "16,005" "16,629" "16,828" "16,693" "16,605" "17,197" "17,127" "17,292" "17,343"
+     [4,] "15,752" "15,873" "16,548" "16,388" "16,492" "16,809" "17,113" "17,198" "17,213" "17,335"
+     [5,] "15,915" "16,453" " 16,22" "16,542" "16,566" "16,944" "16,874" "17,329" "17,383" "17,074"
+     [6,] "15,744" "15,938" "16,689" "16,195" "16,585" "16,465" " 17,17" "17,118" "17,308" "17,378"
+     [7,] "16,476" "16,162" " 16,14" "16,519" "16,668" "16,664" "16,585" "17,126" "17,155" "17,409"
+     [8,] "15,896" "16,211" "16,353" "16,276" "16,641" "16,546" "16,936" "16,694" "17,169" " 17,24"
+     [9,] "15,944" "15,576" "16,502" "16,537" "16,691" "16,611" "17,024" " 17,35" "17,672" "17,493"
+    [10,] "15,785" "16,054" "16,068" "16,417" "16,448" "16,881" "    17" "16,971" "17,163" "17,269"
     ******* End Show (trajectories) ******* 
     
 
@@ -567,7 +567,7 @@ we try to 'show' it, it will generate an error.  Let's see it:
     empty_traj = Trajectories.new
     
 
-    > empty_traj.show
+    > empty_traj.show    
     
     *** Class Trajectories, method Show *** 
     times = undefined method `pp' for nil:NilClass
@@ -611,7 +611,7 @@ it seems that this is not the case for S4.
     end
     
 
-    > empty_traj.show
+    > empty_traj.show    
     
     *** Class Trajectories is empty!! *** 
     
@@ -654,7 +654,7 @@ R.is__na.  In method count_missing we use method chaining and convert the final 
     end
     
 
-    > puts trajCochin.count_missing
+    > puts trajCochin.count_missing    
     
     1
     
@@ -665,7 +665,7 @@ In order to see the methods we have defined so far, we call call on class Trajec
 'instace_method' passing it one argument, 'false', as follows:
 
 
-    > puts Trajectories.instance_methods(false)
+    > puts Trajectories.instance_methods(false)    
     
     count_missing
     times
@@ -740,7 +740,7 @@ equal to the number of columns of the matrix.  In this case, we will show a mess
 validation was done and then print the object.
 
 
-    > ok = Trajectories.new(times: R.c(1..2), matrix: R.matrix((1..2), ncol: 2))
+    > ok = Trajectories.new(times: R.c(1..2), matrix: R.matrix((1..2), ncol: 2))    
     
     ~~~ Trajectories: inspector ~~~ 
     *** Class Trajectories, method Show *** 
@@ -756,7 +756,7 @@ many other object oriented languages.  The interested reader should look for fur
 on exception in the web.
 
 
-    > error = Trajectories.new(times: R.c(1..3), matrix: R.matrix((1..2), ncol: 2))
+    > error = Trajectories.new(times: R.c(1..3), matrix: R.matrix((1..2), ncol: 2))    
     
     ~~~ Trajectories: inspector ~~~ 
     [Trajectories: validation] the number of temporal measurements does not correspond with the number of columns in the matrix
@@ -808,7 +808,7 @@ with one element, to a logical value in Ruby we use method 'gt' (get truth).
 Let's try then creating an empty object:
 
 
-    > error = Trajectories.new
+    > error = Trajectories.new    
     
     Neither times nor matrix can be an empty object
     
@@ -816,7 +816,7 @@ Let's try then creating an empty object:
 Another example:
 
 
-    > error = Trajectories.new(times: 1)
+    > error = Trajectories.new(times: 1)    
     
     Neither times nor matrix can be an empty object
     
@@ -825,7 +825,7 @@ Let's see now that the implementation is correct and that it does not raise an e
 input:
 
 
-    > ok = Trajectories.new(times: R.c(1, 2), matrix: R.matrix((1..2), ncol: 2))
+    > ok = Trajectories.new(times: R.c(1, 2), matrix: R.matrix((1..2), ncol: 2))    
     
     ~~~ Trajectories: inspector ~~~ 
     *** Class Trajectories, method Show *** 
@@ -840,7 +840,7 @@ variable is later modified, no control is done. At this moment though, there is 
 the value of any of our instance variables.
 
 
-    > error.times = R.c(1, 2, 3)
+    > error.times = R.c(1, 2, 3)    
     
     undefined method `times=' for nil:NilClass
     
@@ -883,7 +883,7 @@ input parameters
 And now let's create a new Trajectories, but we will now pass a Ruby range for times:
 
 
-    > ok = Trajectories.new(times: (1..2), matrix: R.matrix((1..2), ncol: 2))
+    > ok = Trajectories.new(times: (1..2), matrix: R.matrix((1..2), ncol: 2))    
     
     ~~~ Trajectories: inspector ~~~ 
     *** Class Trajectories, method Show *** 
@@ -899,7 +899,7 @@ find in NumPy.  It is beyond the scope of this paper to explain MDArray and the 
 reader is directed to MDArray wiki pages: https://github.com/rbotafogo/mdarray/wiki.
 
 
-    > ok = Trajectories.new(times: (1..2), matrix: MDArray.double([2, 2], [1, 2, 3, 4]))
+    > ok = Trajectories.new(times: (1..2), matrix: MDArray.double([2, 2], [1, 2, 3, 4]))    
     
     ~~~ Trajectories: inspector ~~~ 
     *** Class Trajectories, method Show *** 
@@ -919,7 +919,7 @@ data for two patients:
     multi_array = MDArray.fromfunction("double", [2, 3, 4]) { |x, y, z| x + y + z }
     
 
-    > multi_array.print
+    > multi_array.print    
     
     [[[0.00 1.00 2.00 3.00]
       [1.00 2.00 3.00 4.00]
@@ -937,7 +937,7 @@ it will not do a data copy, just manipulate indexes so that only a 'view' of the
 available.  So, let's make a Trajectories with data from our first patient:
 
 
-    > ok1 = Trajectories.new(times: (1..4), matrix: multi_array.slice(0, 0))
+    > ok1 = Trajectories.new(times: (1..4), matrix: multi_array.slice(0, 0))    
     
     ~~~ Trajectories: inspector ~~~ 
     *** Class Trajectories, method Show *** 
@@ -953,7 +953,7 @@ available.  So, let's make a Trajectories with data from our first patient:
 And now let's create a Trajectories for our second patient: 
 
 
-    > ok2 = Trajectories.new(times: (1..4), matrix: multi_array.slice(0, 1))
+    > ok2 = Trajectories.new(times: (1..4), matrix: multi_array.slice(0, 1))    
     
     ~~~ Trajectories: inspector ~~~ 
     *** Class Trajectories, method Show *** 
@@ -1021,7 +1021,7 @@ where the first argument to function fassign is the function name preceded by ':
     end
     
 
-    > traj = Trajectories.new(times: R.c(1,2,4,8), matrix: R.matrix((1..8),nrow: 2))
+    > traj = Trajectories.new(times: R.c(1,2,4,8), matrix: R.matrix((1..8),nrow: 2))    
     
     ~~~ Trajectories: inspector ~~~ 
     ~~~ Trajectories: initializator ~~~ 
@@ -1037,7 +1037,7 @@ where the first argument to function fassign is the function name preceded by ':
 Another example:
 
 
-    > error = Trajectories.new(times: R.c(1,2,4,8), matrix: R.matrix((1..8), nrow: 2))
+    > error = Trajectories.new(times: R.c(1,2,4,8), matrix: R.matrix((1..8), nrow: 2))    
     
     ~~~ Trajectories: inspector ~~~ 
     ~~~ Trajectories: initializator ~~~ 
@@ -1054,7 +1054,7 @@ Note that we still call our 'validate' method and it is still an error to create
 Trajectories or one in which the sizes are wrong:
 
 
-    > error = Trajectories.new(times: R.c(1, 2, 48), matrix: R.matrix((1..8), nrow: 2))
+    > error = Trajectories.new(times: R.c(1, 2, 48), matrix: R.matrix((1..8), nrow: 2))    
     
     ~~~ Trajectories: inspector ~~~ 
     [Trajectories: validation] the number of temporal measurements 3 does not correspond with the number of columns in the matrix 4
@@ -1108,7 +1108,7 @@ SciCom, we need to pass the function definition as a string to R.eval.
     traj_bis = TrajectoriesBis.new(4, R.c(16,17,15.6))
     
 
-    > traj_bis.matrix.pp
+    > traj_bis.matrix.pp    
     
          [,1] [,2] [,3] [,4]
     [1,] 16,1 16,2 16,3 16,4
@@ -1133,7 +1133,7 @@ assume that we will also require the BMI increase as a parameter for the constru
     
     traj_bis = TrajectoriesBis.new(4, R.c(16,17,15.6), 0.3)
     
-    > traj_bis.matrix.pp
+    > traj_bis.matrix.pp    
     
          [,1] [,2] [,3] [,4]
     [1,] 16,3 16,6 16,9 17,2
@@ -1183,7 +1183,7 @@ Trajectories name: 'Trajectories.regular'.
     
     
 
-    > regular = Trajectories.regular(bmi_init: R.c(14, 15, 16), number_weeks: 3)
+    > regular = Trajectories.regular(bmi_init: R.c(14, 15, 16), number_weeks: 3)    
     
     ~~~ Trajectories: inspector ~~~ 
     ~~~ Trajectories: initializator ~~~ 
@@ -1214,7 +1214,7 @@ variable was provided. If it is not provided, then we will use matrix columns to
         
     
 
-    > traj = Trajectories.init(matrix: R.matrix((1..8), ncol: 4))
+    > traj = Trajectories.init(matrix: R.matrix((1..8), ncol: 4))    
     
     ~~~ Trajectories: inspector ~~~ 
     ~~~ Trajectories: initializator ~~~ 
@@ -1262,12 +1262,12 @@ of variables times and matrix respectively.  We can however define getters expli
     
     
 
-    > puts traj.times
+    > puts traj.times    
     
     1
     
 
-    > puts traj.matrix
+    > puts traj.matrix    
     
     2
     
@@ -1287,7 +1287,7 @@ in matrix[nil, 1]:
     end
     
 
-    > trajCochin.get_traj_inclusion.pp
+    > trajCochin.get_traj_inclusion.pp    
     
     [1]   15   16 15,2 15,7
     
@@ -1311,7 +1311,7 @@ simple way:
     traj.matrix = R.matrix((1..2), ncol: 2)
     
 
-    > traj.matrix.pp
+    > traj.matrix.pp    
     
          [,1] [,2]
     [1,]    1    2
@@ -1339,7 +1339,7 @@ fine, then we set the value of instance variable times:
       
     end
     
-    > trajCochin.times = (1..5)
+    > trajCochin.times = (1..5)    
     
     [Trajectories: validation] the number of temporal measurements 5 does not correspond with the number of columns in the matrix 4
     
@@ -1347,7 +1347,7 @@ fine, then we set the value of instance variable times:
 We now set the value approprietaly and will not get any errors:
 
 
-    > trajCochin.times = R.c(1, 5, 6, 8)
+    > trajCochin.times = R.c(1, 5, 6, 8)    
     
     
 
@@ -1379,7 +1379,7 @@ better left to be used for array/matrix indices.
     
     
 
-    > trajCochin["times"].pp
+    > trajCochin["times"].pp    
     
     [1] 1 5 6 8
     
@@ -1428,13 +1428,13 @@ be printed.
     t = Test.new
     
     
-    > puts t.test(5)
+    > puts t.test(5)    
     
     The input is numeric: 5
     
     
 
-    > puts t.test("Hello")
+    > puts t.test("Hello")    
     
     The input is a string: Hello
     
@@ -1466,13 +1466,13 @@ have only the basic methods needed for the examples to work.
     
     
 
-    > partCochin.part.pp
+    > partCochin.part.pp    
     
     [1] A B A B
     Levels: A B
     
 
-    > partStAnne.part.pp
+    > partStAnne.part.pp    
     
     [1] A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A
     [39] A A A A A A A A A A A A B B B B B B B B B B B B B B B B B B B B B B B B B B
@@ -1511,7 +1511,7 @@ Creating TrajPartitioned without arguments will generate an error, since a Traje
 both times and matrix to be non null.
 
 
-    > tdPitie = TrajPartitioned.new
+    > tdPitie = TrajPartitioned.new    
     
     Neither times nor matrix can be an empty object
     
@@ -1527,9 +1527,9 @@ And now let's create the TrajPartitioned:
 
 
     > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
-    +                                list_partitions: R.list(partCochin,partCochin2))
+    +                                list_partitions: R.list(partCochin,partCochin2))    
     
-    Unknown parameter type for R: #<Partition:0x12a1813>
+    Unknown parameter type for R: #<Partition:0x1dc6db2>
     
 
 This didn't work giving us an error saying that <Partition...> is an unknown parameter for R. Hummm??
@@ -1540,7 +1540,7 @@ maintain a list of objects, the Array.  Let's then try another solution:
 
 
     > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
-    +                                list_partitions: [partCochin, partCochin2])
+    +                                list_partitions: [partCochin, partCochin2])    
     
     unknown keyword: list_partitions
     
@@ -1574,7 +1574,7 @@ Let's try our example again:
 
 
     > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
-    +                                list_partitions: [partCochin, partCochin2])
+    +                                list_partitions: [partCochin, partCochin2])    
     
     ~~~ Trajectories: inspector ~~~ 
     ~~~ Trajectories: initializator ~~~ 
@@ -1611,7 +1611,7 @@ finishes control continues after the 'super' call, printing the number of availa
       
     end
     
-    > tdCochin.print
+    > tdCochin.print    
     
     *** Class Trajectories, method Print *** 
     times = [1] 1 3 4 5
@@ -1685,7 +1685,7 @@ ask for, be it :min or :max.  Note that if we pass another value, this would be 
 To get the partition whith the minimum number of elements:
 
 
-    > tdCochin.to_part.part.pp
+    > tdCochin.to_part.part.pp    
     
     [1] A B A B
     Levels: A B
@@ -1694,7 +1694,7 @@ To get the partition whith the minimum number of elements:
 To get the partition whith the maximum number of elements:
 
 
-    > tdCochin.to_part(:max).part.pp
+    > tdCochin.to_part(:max).part.pp    
     
     [1] A C C B
     Levels: A B C
@@ -1740,7 +1740,7 @@ boolean), Ruby arrays and MDArrays.  Let's try now to pass a Ruby class to R:
     R.part = Partition.new(3, R.c("A", "C", "C", "B").factor)
     
 
-    > R.part.pp
+    > R.part.pp    
     
     
 
@@ -1748,7 +1748,7 @@ Calling method 'pp' on this object does not print anything, as this is a complet
 object in the R planet.  So, let's try to see what type of object this is:
 
 
-    > R.part.typeof.pp
+    > R.part.typeof.pp    
     
     [1] "externalptr"
     
@@ -1781,7 +1781,7 @@ back home, it uses method 'run':
     R.eval("val <- ruby.array$run('length')")
     
 
-    > R.eval("print(val)")
+    > R.eval("print(val)")    
     
     [1] 3
     
@@ -1803,7 +1803,7 @@ method generates a string with a representation of an object.  In the case of an
 will show the array's content:
 
 
-    > R.eval("print(ruby.array$run('to_s'))")
+    > R.eval("print(ruby.array$run('to_s'))")    
     
     [1] "[1, 2, 3, 4.0, 5.0]"
     
@@ -1814,7 +1814,7 @@ There is no data copying between the two worlds, so, effectively whatever happen
 go back to the Ruby world and see our array:
 
 
-    > puts array
+    > puts array    
     
     1
     2
@@ -1832,7 +1832,7 @@ Now, let's change a value of our array in Ruby:
 And let's take a look at our 'ruby.array' in R:
 
 
-    > R.eval("print(ruby.array$run('to_s'))")
+    > R.eval("print(ruby.array$run('to_s'))")    
     
     [1] "[\"new element\", 2, 3, 4.0, 5.0]"
     
@@ -1851,7 +1851,7 @@ will be applied multiple times for ruby.array
     EOT
     
 
-    > R.eval("print(ruby.array$run('to_s'))")
+    > R.eval("print(ruby.array$run('to_s'))")    
     
     [1] "[\"new element\", 2, 3, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]"
     
@@ -1860,12 +1860,12 @@ We can also access any array element inside the R script, but note that we have
 to use Ruby indexing, i.e., the first element of the array is index 0:
 
 
-    > R.eval("print(ruby.array$run('[]', 2))")
+    > R.eval("print(ruby.array$run('[]', 2))")    
     
     [1] 3
     
 
-    > R.eval("print(ruby.array$run('[]', 5))")
+    > R.eval("print(ruby.array$run('[]', 5))")    
     
     [1] 6
     
@@ -1886,7 +1886,7 @@ R 'sapply' function:
     end
     
 
-    > tdCochin.to_part2.part.pp
+    > tdCochin.to_part2.part.pp    
     
     [1] A C C B
     Levels: A B C
@@ -1917,7 +1917,7 @@ In the following example, we create a String object initialized with "this is a 
     EOT
     
 
-    > R.eval("print(string)")
+    > R.eval("print(string)")    
     
     [1] "this is a new string"
     
@@ -1940,7 +1940,7 @@ objects reconstituted.
     EOT
     
 
-    > R.eval("print(restored)")
+    > R.eval("print(restored)")    
     
     [1] "this is a new string"
     
@@ -1972,14 +1972,14 @@ however we will not show it here, since this is well documented elsewhere.
     EOT
     
 
-    > R.eval("print(ageMap$size())")
+    > R.eval("print(ageMap$size())")    
     
     [1] 2
     
 
     > R.eval(<<-EOT)
     +   cat("Carol is ", age, " years old.\n", sep = "")
-    + EOT
+    + EOT    
     
     Carol is 41 years old.
     
