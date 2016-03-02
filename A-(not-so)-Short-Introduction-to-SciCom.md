@@ -524,6 +524,7 @@ features of SciCom, some we have already seen, others will be described now:
   obtained in SciCom by indexing @matrix[(1..nrow_show), (1..ncol_show)].  Observe that this
   statement is then chained with the format function and with the pp method to print the matrix.
   
+
     class Trajectories
     
       def show
