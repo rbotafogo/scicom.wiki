@@ -36,17 +36,16 @@ Unfortunately, SciCom has three main limitations, and although we think that "us
 good catch phrase, at this point we don't see SciCom as being able to substitute R.  The three
 limitations are:
 
-* Renjin has implemented all of base R (maybe still some bugs, I don't know!), but there are still
-many packages that do not yet work with it.  Renjin is making huge steps forward, but for the
-standard R user, chances are that her preferred package does not yet run in Renjin;
-* Renjin does not implement any of the graph functionality such as plot or ggplot and has intention
-to do so.  Ruby has some graphing libraries, but they are still not "au par" with ggplot nor 
-matplotlib;
-* SciCom does not have a large user community.  Actually it does not even have a small user 
-community.  Without a user community, no free software can survive.  I hope this paper will help
-attract some people to this new community.
 
-
+  * Renjin has implemented all of base R (maybe still some bugs, I don't know!), but there are still
+  many packages that do not yet work with it.  Renjin is making huge steps forward, but for the
+  standard R user, chances are that her preferred package does not yet run in Renjin;
+  * Renjin does not implement any of the graph functionality such as plot or ggplot and has intention
+  to do so.  Ruby has some graphing libraries, but they are still not "au par" with ggplot nor 
+  matplotlib;
+  * SciCom does not have a large user community.  Actually it does not even have a small user 
+  community.  Without a user community, no free software can survive.  I hope this paper will help
+  attract some people to this new community.
 #### A Note of Advice
 
 Renjin's internal representations of vectors are immutable.  This can be very important for 
@@ -123,7 +122,7 @@ only print the class name of the object and not it contents as in R.
 
     > puts traj    
     
-    #<Trajectories:0x14ff8f8>
+    #<Trajectories:0x920dc2>
     
 
 To see the contents of an object, one needs to access its components using the '.' operator:
@@ -191,7 +190,7 @@ that everything is fine:
 
     > puts traj.times    
     
-    #<Renjin::Vector:0x1410c07>
+    #<Renjin::Vector:0x11a4f8e>
     
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
@@ -547,16 +546,16 @@ features of SciCom, some we have already seen, others will be described now:
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] "15,899" "16,467" "16,118" "16,409" "16,582" " 17,09" "17,006" "17,163" "17,322" "17,318"
-     [2,] "15,936" "16,048" "16,605" "16,719" "16,369" "16,654" "17,111" "17,192" "16,995" "17,434"
-     [3,] "16,367" "16,005" "16,629" "16,828" "16,693" "16,605" "17,197" "17,127" "17,292" "17,343"
-     [4,] "15,752" "15,873" "16,548" "16,388" "16,492" "16,809" "17,113" "17,198" "17,213" "17,335"
-     [5,] "15,915" "16,453" " 16,22" "16,542" "16,566" "16,944" "16,874" "17,329" "17,383" "17,074"
-     [6,] "15,744" "15,938" "16,689" "16,195" "16,585" "16,465" " 17,17" "17,118" "17,308" "17,378"
-     [7,] "16,476" "16,162" " 16,14" "16,519" "16,668" "16,664" "16,585" "17,126" "17,155" "17,409"
-     [8,] "15,896" "16,211" "16,353" "16,276" "16,641" "16,546" "16,936" "16,694" "17,169" " 17,24"
-     [9,] "15,944" "15,576" "16,502" "16,537" "16,691" "16,611" "17,024" " 17,35" "17,672" "17,493"
-    [10,] "15,785" "16,054" "16,068" "16,417" "16,448" "16,881" "    17" "16,971" "17,163" "17,269"
+     [1,] "15,844" "16,374" " 16,58" "16,387" "16,472" "16,701" "16,931" "17,184" "17,256" "17,204"
+     [2,] " 15,81" "16,026" "16,465" "16,598" "16,439" "16,781" "16,811" "17,175" " 17,12" "17,663"
+     [3,] "16,092" "16,247" "16,366" "16,325" "16,698" "16,437" "16,758" "17,342" "16,788" "17,315"
+     [4,] "15,844" "16,478" "15,804" "16,418" "16,401" "16,881" "17,073" "16,777" "17,118" "17,328"
+     [5,] "15,649" "16,053" "16,249" "16,483" "16,767" "16,377" "16,972" "17,349" "17,217" "17,296"
+     [6,] "16,067" "16,248" "16,133" "16,616" "16,685" "16,405" "16,694" "16,799" "17,298" "17,489"
+     [7,] "15,943" "16,224" " 16,43" "16,619" "16,758" "16,884" "16,554" "17,068" " 17,24" " 17,59"
+     [8,] "16,216" " 16,12" "16,158" "16,368" "16,913" "16,544" "16,775" "17,043" "16,935" "17,371"
+     [9,] "15,997" "15,768" "16,369" "16,432" "16,987" "16,622" "16,946" "17,183" "16,989" "17,269"
+    [10,] " 15,71" "16,454" "16,477" "16,086" "16,238" "16,666" "17,163" " 17,07" "16,938" " 17,52"
     ******* End Show (trajectories) ******* 
     
 
@@ -1083,15 +1082,15 @@ First the code in R, we skip the definition of class TrajectoriesBis:
 Now, let's make a TrajectoriesBis in SciCom.  Here again, we should point out some characteristics
 of our code:
 
-* We made initialize with two positional arguments, instead of named arguments, i.e., the first
-argument is the number of weeks and the second bmi_init.  Is this case, when making a new object the
-position of the arguments is important and there is no way to pass the argument by name;
-* R function outer was called as if a method from bmi_init using dot notation, although one could
-use R.outer without problem;
-* Function 'outer' expects an R function as its 3rd argument.  In order to build an R function from
-SciCom, we need to pass the function definition as a string to R.eval.
 
-
+  * We made initialize with two positional arguments, instead of named arguments, i.e., the first
+  argument is the number of weeks and the second bmi_init.  Is this case, when making a new object the
+  position of the arguments is important and there is no way to pass the argument by name;
+  * R function outer was called as if a method from bmi_init using dot notation, although one could
+  use R.outer without problem;
+  * Function 'outer' expects an R function as its 3rd argument.  In order to build an R function from
+  SciCom, we need to pass the function definition as a string to R.eval.
+  
     class TrajectoriesBis
     
       attr_reader :times
@@ -1529,7 +1528,7 @@ And now let's create the TrajPartitioned:
     > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
     +                                list_partitions: R.list(partCochin,partCochin2))    
     
-    Unknown parameter type for R: #<Partition:0x1dc6db2>
+    Unknown parameter type for R: #<Partition:0x113f206>
     
 
 This didn't work giving us an error saying that <Partition...> is an unknown parameter for R. Hummm??
@@ -1652,25 +1651,25 @@ with 'setIs':
 And now the Ruby code.  Here we are getting deeper into Ruby and it is becoming harder for a
 pure R developer to understand the code.  We will describe it in more detail:
 
-* We define a method called 'to_part' that has one argument 'which'.  By default 'which' is 
-':min', the name of the minimum method.  This means that if no argument is given to to_part it
-will assume the which = :min;
-* @list_partition is a Ruby array.  Method map is similar to method sapply in R, it applies a
-'block' to every element of the array, returning an array.  Describing blocks is beyond the 
-scope of this document, but we can think of it as if it were a function.  
-The block is in '{}' and has one argument named 'part'.  Thus, map goes through all elements 
-of the array, and gets the nb_groups of the element and returns them into the number_groups array.
-* number_groups is and array and doing number_groups.min returns
-the minimum value in number_groups and number_groups.max the maximum.  We can call a method on an
-object by 'sending' the method name to the object, so, number_groups.send(:min) is equivalent to
-number_groups.min;
-* Method 'index' for array, returns the index of a given element. So, number_groups(3) would return
-the index of the element '3'.  Then number_groups.index(number_groups.min) returns the index of
-the minimum element in the array.  This is the equivalent of R which.min(number_groups);
-* Finally, number_groups.index(number_groups.send(which)), will return the index of the element we
-ask for, be it :min or :max.  Note that if we pass another value, this would be an error.
 
-
+  * We define a method called 'to_part' that has one argument 'which'.  By default 'which' is 
+  ':min', the name of the minimum method.  This means that if no argument is given to to_part it
+  will assume the which = :min;
+  * @list_partition is a Ruby array.  Method map is similar to method sapply in R, it applies a
+  'block' to every element of the array, returning an array.  Describing blocks is beyond the 
+  scope of this document, but we can think of it as if it were a function.  
+  The block is in '{}' and has one argument named 'part'.  Thus, map goes through all elements 
+  of the array, and gets the nb_groups of the element and returns them into the number_groups array.
+  * number_groups is and array and doing number_groups.min returns
+  the minimum value in number_groups and number_groups.max the maximum.  We can call a method on an
+  object by 'sending' the method name to the object, so, number_groups.send(:min) is equivalent to
+  number_groups.min;
+  * Method 'index' for array, returns the index of a given element. So, number_groups(3) would return
+  the index of the element '3'.  Then number_groups.index(number_groups.min) returns the index of
+  the minimum element in the array.  This is the equivalent of R which.min(number_groups);
+  * Finally, number_groups.index(number_groups.send(which)), will return the index of the element we
+  ask for, be it :min or :max.  Note that if we pass another value, this would be an error.
+  
     class TrajPartitioned
     
       def to_part(which = :min)
@@ -1705,6 +1704,177 @@ In this example we did not follow exactly the R code from SS4.  The reason for t
 try to call a 'getNbGroups' or in the Ruby case nb_groups, the code will crash.  Let's try
 it:
 
+
+## Virtual Classes
+
+In Ruby there are no "Virtual Classes", but it is possible to implement derived classes from
+a parent class with methods that behave properly according to the object's class.  Following
+SS4 we will implement two classes: PartitionSimple and PartitionEval which are subclasses
+of class PartitionFather.  PartitionFather will just be a regular class.  Methods defined in
+PartionFather will be available to be used in the subclasses
+
+Here is the R code of those classes and the implementation of a method in PartitionFather
+that multiplies the number of groups by 2:
+
+
+    > setClass(
+    + Class="PartitionFather",
+    + representation=representation(nbGroups="numeric","VIRTUAL")
+    + )
+    
+    > setClass(
+    + Class="PartitionSimple",
+    + representation=representation(part="factor"),
+    + contains="PartitionFather"
+    + )
+    
+    > setClass(
+    + Class="PartitionEval",
+    + representation=representation(part="ordered"),
+    + contains="PartitionFather"
+    + )
+    
+    > setGeneric("nbMultTwo",function(object){standardGeneric("nbMultTwo")})
+    
+    > setMethod("nbMultTwo","PartitionFather",
+    + function(object){
+    + object@nbGroups <- object@nbGroups*2
+    + return (object)
+    + }
+    + )
+    
+Since Ruby has no type definition, there is no really need for a parent class and subclasses.
+However, we will implement those classes in order to show Ruby's inheritance:
+
+
+    # Parent class.  Differently from SS4, both 'nb_groups' and 'part' are defined in the
+    # parent class. 
+    class PartitionFather
+    
+      attr_reader :nb_groups
+      attr_reader :part
+      
+      # initialize class PartitionFather with the number of groups and parts.  Note that we
+      # use R.i for nb_groups in order to convert the number of groups into an R vector.
+      def initialize(nb_groups: 0, part: nil)
+        @nb_groups = R.i(nb_groups)
+        @part = part
+      end
+      
+      # method nb_mult_two can be called from all subclasses
+      def nb_mult_two
+        @nb_groups * 2
+      end
+      
+      # method 'to_s' is called whenever we try to print a Ruby object.  This method emulates
+      # R 'print' method that prints all the slots.
+      def to_s
+        puts ("Variable 'nb_groups':")
+        @nb_groups.pp
+        puts
+        puts ("Variable 'part':")
+        @part.pp
+        puts
+      end
+      
+    end
+    
+    # Class PartitionSimple is a subclass of PartitionFather.  To make a subclass of a
+    # class we use the operator '<'.  Since the whole logic is in the parent class 
+    # PartitionSimple is just an empty class
+    class PartitionSimple < PartitionFather
+    
+    end
+    
+    # PartitionEval is also only an empty class
+    class PartitionEval < PartitionFather
+    
+    end
+    
+
+    > a = PartitionSimple.new(nb_groups: 3, part: (R.LETTERS[R.c(1, 2, 3, 2, 2, 1)].factor))
+    + puts a    
+    
+    Variable 'nb_groups':
+    [1] 3
+    
+    Variable 'part':
+    [1] A B C B B A
+    Levels: A B C
+    
+    #<PartitionSimple:0x1c7db89>
+    
+
+    > a.nb_mult_two.pp    
+    
+    [1] 6
+    
+
+    > b = PartitionEval.new(nb_groups: 5, part: R.LETTERS[R.c(1, 5, 3, 4, 2, 4)].ordered)
+    + puts b    
+    
+    Variable 'nb_groups':
+    [1] 5
+    
+    Variable 'part':
+    [1] A E C D B D
+    Levels: A < B < C < D < E
+    
+    #<PartitionEval:0x11ec694>
+    
+
+    > b.nb_mult_two.pp    
+    
+    [1] 10
+    
+
+The example above, although it replicates SS4 is not actually very useful from the point of
+view of class hierarchy in Ruby.  We will then write a new function to_s in class
+PartitionSimple that will print the name of the class:
+
+
+    class PartitionSimple
+    
+      def to_s
+        puts("Class PartitionSimple")
+        super
+      end
+      
+    end
+    
+
+    > puts a    
+    
+    Class PartitionSimple
+    Variable 'nb_groups':
+    [1] 3
+    
+    Variable 'part':
+    [1] A B C B B A
+    Levels: A B C
+    
+    #<PartitionSimple:0x1c7db89>
+    
+
+As can be seen, 'puts a' now calls method 'to_s' defined in class PartitionSimple.  This 
+method prints 'Class PartitionSimple' and then call the super method, i.e., method 'to_s'
+from class PartitionFather.
+
+Note though that 'puts b' still prints the same output, since it has no particular 'to_s'
+method.
+
+
+    > puts b    
+    
+    Variable 'nb_groups':
+    [1] 5
+    
+    Variable 'part':
+    [1] A E C D B D
+    Levels: A < B < C < D < E
+    
+    #<PartitionEval:0x11ec694>
+    
 
 ## Conclusions I
 
@@ -1994,4 +2164,8 @@ Java/R/Renjin/Ruby/SciCom the right tool for the job might just be at hand all t
 
 We often see questions on the web about which language to choose between R and Python. Between 
 R and Python, choose SciCom!
+
+
+
+
 
