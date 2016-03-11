@@ -122,7 +122,7 @@ only print the class name of the object and not it contents as in R.
 
     > puts traj    
     
-    #<Trajectories:0x920dc2>
+    #<Trajectories:0x10dc227>
     
 
 To see the contents of an object, one needs to access its components using the '.' operator:
@@ -190,7 +190,7 @@ that everything is fine:
 
     > puts traj.times    
     
-    #<Renjin::Vector:0x11a4f8e>
+    #<Renjin::Vector:0x1f921b1>
     
 
 Well this wasn't really what we had expected... as explained before, printing a variable, will
@@ -524,7 +524,6 @@ features of SciCom, some we have already seen, others will be described now:
   obtained in SciCom by indexing @matrix[(1..nrow_show), (1..ncol_show)].  Observe that this
   statement is then chained with the format function and with the pp method to print the matrix.
   
-
     class Trajectories
     
       def show
@@ -547,16 +546,16 @@ features of SciCom, some we have already seen, others will be described now:
     times = [1]  1  2  3  4  5  6  7  8  9 10 12 14 16 18 20 22 24 26 28 30 32
     * Traj (limited to a matrix 10x10) = 
           [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]     [,9]     [,10]   
-     [1,] "15,844" "16,374" " 16,58" "16,387" "16,472" "16,701" "16,931" "17,184" "17,256" "17,204"
-     [2,] " 15,81" "16,026" "16,465" "16,598" "16,439" "16,781" "16,811" "17,175" " 17,12" "17,663"
-     [3,] "16,092" "16,247" "16,366" "16,325" "16,698" "16,437" "16,758" "17,342" "16,788" "17,315"
-     [4,] "15,844" "16,478" "15,804" "16,418" "16,401" "16,881" "17,073" "16,777" "17,118" "17,328"
-     [5,] "15,649" "16,053" "16,249" "16,483" "16,767" "16,377" "16,972" "17,349" "17,217" "17,296"
-     [6,] "16,067" "16,248" "16,133" "16,616" "16,685" "16,405" "16,694" "16,799" "17,298" "17,489"
-     [7,] "15,943" "16,224" " 16,43" "16,619" "16,758" "16,884" "16,554" "17,068" " 17,24" " 17,59"
-     [8,] "16,216" " 16,12" "16,158" "16,368" "16,913" "16,544" "16,775" "17,043" "16,935" "17,371"
-     [9,] "15,997" "15,768" "16,369" "16,432" "16,987" "16,622" "16,946" "17,183" "16,989" "17,269"
-    [10,] " 15,71" "16,454" "16,477" "16,086" "16,238" "16,666" "17,163" " 17,07" "16,938" " 17,52"
+     [1,] " 16,03" "16,007" "16,318" "16,548" "16,724" "16,923" "16,702" "16,947" "17,429" "17,036"
+     [2,] "16,139" "15,819" "16,382" "16,089" "16,688" "16,768" "17,124" "17,065" "17,608" "17,168"
+     [3,] "15,815" "    16" "16,296" "16,494" "16,362" "16,882" "16,736" "16,935" "16,935" "16,922"
+     [4,] "15,597" "16,106" "16,462" "16,442" "16,947" " 16,83" "16,849" " 17,21" "17,221" "17,075"
+     [5,] " 16,14" "16,467" "15,862" "16,668" "16,497" "16,898" "17,026" "    17" "17,023" "17,598"
+     [6,] " 15,89" "16,098" " 16,35" "16,352" "16,324" "16,952" "16,951" "17,245" "17,298" " 17,32"
+     [7,] "16,119" "16,224" "16,341" "16,353" "16,377" "16,839" "16,821" "  17,1" "17,384" "17,299"
+     [8,] "16,396" "16,301" "16,479" "16,052" "16,509" " 16,96" "16,788" "16,836" "16,935" "17,035"
+     [9,] "15,721" "15,823" "16,406" "16,138" "16,503" "16,806" "16,793" "16,766" "17,065" "17,302"
+    [10,] "16,062" "16,187" "16,326" "16,567" "16,824" "16,753" "16,878" "16,678" "17,149" "17,369"
     ******* End Show (trajectories) ******* 
     
 
@@ -1529,7 +1528,7 @@ And now let's create the TrajPartitioned:
     > tdCochin = TrajPartitioned.new(times: R.c(1,3,4,5), matrix: trajCochin.matrix, 
     +                                list_partitions: R.list(partCochin,partCochin2))    
     
-    Unknown parameter type for R: #<Partition:0x113f206>
+    Unknown parameter type for R: #<Partition:0x196b249>
     
 
 This didn't work giving us an error saying that <Partition...> is an unknown parameter for R. Hummm??
@@ -1803,7 +1802,7 @@ However, we will implement those classes in order to show Ruby's inheritance:
     [1] A B C B B A
     Levels: A B C
     
-    #<PartitionSimple:0x1c7db89>
+    #<PartitionSimple:0xf11ebb>
     
 
     > a.nb_mult_two.pp    
@@ -1821,7 +1820,7 @@ However, we will implement those classes in order to show Ruby's inheritance:
     [1] A E C D B D
     Levels: A < B < C < D < E
     
-    #<PartitionEval:0x11ec694>
+    #<PartitionEval:0x889805>
     
 
     > b.nb_mult_two.pp    
@@ -1854,7 +1853,7 @@ PartitionSimple that will print the name of the class:
     [1] A B C B B A
     Levels: A B C
     
-    #<PartitionSimple:0x1c7db89>
+    #<PartitionSimple:0xf11ebb>
     
 
 As can be seen, 'puts a' now calls method 'to_s' defined in class PartitionSimple.  This 
@@ -1874,8 +1873,148 @@ method.
     [1] A E C D B D
     Levels: A < B < C < D < E
     
-    #<PartitionEval:0x11ec694>
+    #<PartitionEval:0x889805>
     
+
+## Internal Modification of an Object
+
+### Method to Modify a Field
+
+Let us return to our trajectories example and define a third method that imputes data for 
+missing values. To simplify, we will impute by replacing by the mean values.  This is the R
+code to do this:
+
+
+    > meanWithoutNa <- function (x){mean(x,na.rm=TRUE)}
+    > setGeneric("impute",function (.Object){standardGeneric("impute")})
+    > setMethod(
+    + f="impute",
+    + signature="Trajectories",
+    + def=function(.Object){
+    + average <- apply(.Object@traj,2,meanWithoutNa)
+    + for (iCol in 1:ncol(.Object@traj)){
+    + .Object@traj[is.na(.Object@traj[,iCol]),iCol] <- average[iCol]
+    + }
+    + return(.Object)
+    + }
+    + )
+    
+The code above, as explained in SS4 creates a new object and does not change the original one.
+So, calling impute(trajCochin) will work correctly by creating a new object but will not
+change trajCochin.  This works fine, but can be memory expensive if the matrix is a large
+one.
+
+Let's now implement the same method in SciCom.  We will use for that Ruby's 'each' method.
+In Ruby, the 'each' method goes through all elements of a vector or list in order.  The 
+'each' method is available for an R matrix in SciCom.  Actually, when calling 'each' for an
+R matrix, the matrix is converted to a Ruby MDArray and the 'each' method is applied to this
+MDArray. So, we can do @matrix.each and cycle through every element in this matrix.  
+The 'each_with_index' method does the same as 'each' but also passes the index of the element 
+to the Ruby block (please, google Ruby block to get further information on blocks in Ruby).
+
+One key aspect to remember is that Ruby indexes start with 0 while R indexes start with 1, so 
+an element with index i in Ruby will be indexed i+1 in R.  With that, let's see the SciCom 
+code for method impute:
+
+
+    class Trajectories
+    
+      def mean_without_na
+        @matrix.mean(na__rm: TRUE)
+      end
+    
+      def impute
+        @matrix.each_with_index do |elmt, i|
+          @matrix[i+1] = mean_without_na if elmt.nan?
+        end
+      end
+      
+    end
+    
+
+    > trajCochin.impute
+    + trajCochin.matrix.pp    
+    
+          T1    T3    T4    T5
+    I1    15  15,1  15,2  15,2
+    I2    16  15,9    16  16,4
+    I3  15,2 15,58  15,3  15,3
+    I4  15,7  15,6  15,8    16
+    
+
+It works! and note that actually trajCochin matrix was changed.  However, as with the R 
+solution, Renjin does make a copy of the data on the background.  Let's investigate this a 
+little further getting inside SciCom's internal.  Method 'as__mdarray' explicitly converts 
+an R matrix to an MDArray:
+
+
+    > cochin_internal = trajCochin.matrix.as__mdarray
+    + cochin_internal.print    
+    
+    [15.00 16.00 15.20 15.70 15.10 15.90 15.58 15.60 15.20 16.00 15.30 15.80 15.20 16.40 15.30 16.00]
+    
+
+Now lets assign a value to trajCochin matrix and compare it to the variable chochin_internal:
+
+
+    > trajCochin.matrix[1] = 1
+    + trajCochin.matrix.pp
+    + puts
+    + puts cochin_internal    
+    
+          T1    T3    T4    T5
+    I1     1  15,1  15,2  15,2
+    I2    16  15,9    16  16,4
+    I3  15,2 15,58  15,3  15,3
+    I4  15,7  15,6  15,8    16
+    
+    [15.00 16.00 15.20 15.70 15.10 15.90 15.58 15.60 15.20 16.00 15.30 15.80 15.20 16.40 15.30 16.00]
+    #<DoubleMDArray:0x159ea8c>
+    
+
+As we can now see, trajCochin and cochin_internal have different content, while cochin_internal
+still has the same value in index 0, i.e. 15.0, trajCochin matrix has value 1 in index 1.  This
+shows that Renjin when assigning to trajCochin.matrix[1] makes a copy of the original data.
+
+Bellow, we use method 'get' which is a synonym of method 'as__mdarray' to again get the content
+of trajCochin.matrix.  This variable has as first element the value 1, as set previously.
+
+
+    > internal2 = trajCochin.matrix.get
+    + internal2.print    
+    
+    [1.00 16.00 15.20 15.70 15.10 15.90 15.58 15.60 15.20 16.00 15.30 15.80 15.20 16.40 15.30 16.00]
+    
+
+We will now set the value of the second element of internal2 to 1000.  Note that internal2 is
+an MDArray and that the second element of this array is indexed with 1:
+
+
+    > internal2[1] = 1000
+    + internal2.print    
+    
+    [1.00 1000.00 15.20 15.70 15.10 15.90 15.58 15.60 15.20 16.00 15.30 15.80 15.20 16.40 15.30 16.00]
+    
+
+And now, if we print the value of trajCochin.matrix, we note that the second element of this
+matrix (R matrix) is also 1000.  This shows that the MDArray obtained from calling 'as__mdarray'
+and the R matrix have the same backing store.  
+
+
+    > trajCochin.matrix.pp    
+    
+          T1    T3    T4    T5
+    I1     1  15,1  15,2  15,2
+    I2  1000  15,9    16  16,4
+    I3  15,2 15,58  15,3  15,3
+    I4  15,7  15,6  15,8    16
+    
+
+Remember, changing the internals of an R matrix like that can be quite dangerous.  Renjin expects
+its data to be imuntable, and using MDArray allows the user to change this data violating 
+Renjin principles.  If weird bugs start creeping on your code, this should be one of the first 
+things to be investigated.
+
 
 ## Conclusions I
 
@@ -2165,8 +2304,4 @@ Java/R/Renjin/Ruby/SciCom the right tool for the job might just be at hand all t
 
 We often see questions on the web about which language to choose between R and Python. Between 
 R and Python, choose SciCom!
-
-
-
-
 
